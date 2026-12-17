@@ -40,7 +40,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-si
 select{background:#2a2f57;color:var(--ink);border:0;border-radius:8px;padding:6px}
 </style>
 <script>(function(){try{var C=["af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "ceb", "co", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fil", "fr", "ga", "gl", "gu", "ha", "he", "hi", "hr", "ht", "hu", "hy", "id", "ig", "is", "it", "ja", "jv", "ka", "kk", "km", "kn", "ko", "ku", "ky", "lb", "lo", "lt", "lv", "mg", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "nb", "ne", "nl", "ny", "or", "pa", "pl", "ps", "pt", "ro", "ru", "rw", "sd", "si", "sk", "sl", "sm", "sn", "so", "sq", "sr", "st", "su", "sv", "sw", "ta", "te", "tg", "th", "tr", "uk", "ur", "uz", "vi", "xh", "yo", "zh-Hans", "zh-Hant", "zu"];var c=localStorage.getItem('ws-lang');if(!c){var p=navigator.languages||[navigator.language||'en'];for(var i=0;i<p.length;i++){var t=String(p[i]).toLowerCase();if(t.indexOf('zh')===0){c=(t.indexOf('hant')>=0||/(^|[-_])(tw|hk|mo)([-_]|$)/.test(t))?'zh-Hant':'zh-Hans';break}var b=t.split('-')[0];if(b==='no')b='nb';if(b==='tl')b='fil';if(C.indexOf(b)>=0){c=b;break}}}if(!c)c='en';var l=document.createElement('link');l.rel='preload';l.as='fetch';l.href='lang/'+c+'.json';l.crossOrigin='anonymous';document.head.appendChild(l)}catch(e){}})();</script>
-</head>
+<meta name="page-title" content="1"><meta name="page-entries" content="Yes%0ANo%0AYes%0ANo%0AYes%0ANo"></head>
 <body>
 <header><h1 id="h1">🎡 Wheel Spinner</h1>
 <select id="lang" aria-label="Language"></select></header>
@@ -70,7 +70,7 @@ const $=id=>document.getElementById(id),cv=$('wheel'),ctx=cv.getContext('2d');
 const colors=['#ef476f','#ffd166','#06d6a0','#118ab2','#9b5de5','#f15bb5','#00bbf9','#f3722c','#43aa8b','#577590'];
 let angle=0,spinning=false,lastWinner=null;
 const saved=localStorage.getItem('ws-entries');
-$('entries').value=saved||'小明\n小華\n小美\n阿強\n阿玲\n阿傑\n小芬\n大偉';
+const pagePreset=(document.querySelector('meta[name="page-entries"]')||{}).content;$('entries').value=pagePreset?decodeURIComponent(pagePreset):(saved||'小明\n小華\n小美\n阿強\n阿玲\n阿傑\n小芬\n大偉');
 function items(){return $('entries').value.split('\n').map(s=>s.trim()).filter(Boolean)}
 function draw(){
  const list=items(),n=Math.max(list.length,1),cx=280,cy=280,r=268,seg=2*Math.PI/n;
@@ -141,7 +141,7 @@ function applyLang(code){
 function renderLang(t){
  document.documentElement.lang=curLang;
  document.documentElement.dir=['ar','he','fa','ur','ps','ku','sd'].includes(curLang)?'rtl':'ltr';
- document.title=t.title;
+ if(!document.querySelector('meta[name="page-title"]'))document.title=t.title;
  const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=t.desc;
  for(const k of ['h1','spin','remove','shuffle','full','lbl','presetClass','presetFood','foot'])$(k).textContent=t[k];
  $('lang').value=curLang;

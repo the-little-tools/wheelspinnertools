@@ -69,7 +69,7 @@ const $=id=>document.getElementById(id),cv=$('wheel'),ctx=cv.getContext('2d');
 const colors=['#ef476f','#ffd166','#06d6a0','#118ab2','#9b5de5','#f15bb5','#00bbf9','#f3722c','#43aa8b','#577590'];
 let angle=0,spinning=false,lastWinner=null;
 const saved=localStorage.getItem('ws-entries');
-$('entries').value=saved||'小明\n小華\n小美\n阿強\n阿玲\n阿傑\n小芬\n大偉';
+const pagePreset=(document.querySelector('meta[name="page-entries"]')||{}).content;$('entries').value=pagePreset?decodeURIComponent(pagePreset):(saved||'小明\n小華\n小美\n阿強\n阿玲\n阿傑\n小芬\n大偉');
 function items(){return $('entries').value.split('\n').map(s=>s.trim()).filter(Boolean)}
 function draw(){
  const list=items(),n=Math.max(list.length,1),cx=280,cy=280,r=268,seg=2*Math.PI/n;
@@ -140,7 +140,7 @@ function applyLang(code){
 function renderLang(t){
  document.documentElement.lang=curLang;
  document.documentElement.dir=['ar','he','fa','ur','ps','ku','sd'].includes(curLang)?'rtl':'ltr';
- document.title=t.title;
+ if(!document.querySelector('meta[name="page-title"]'))document.title=t.title;
  const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=t.desc;
  for(const k of ['h1','spin','remove','shuffle','full','lbl','presetClass','presetFood','foot'])$(k).textContent=t[k];
  $('lang').value=curLang;
