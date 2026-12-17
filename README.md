@@ -8,7 +8,7 @@ A free random wheel spinner that runs entirely in the browser: raffles, classroo
 
 - Single self-contained `index.html` — no server, no database, no account, no build step.
 - Entries are stored only on the user's device (`localStorage`) and are never uploaded.
-- 60 languages with automatic system/browser language detection; manual choice is remembered on the device. Arabic, Hebrew, Persian and Urdu use right-to-left layout.
+- 100 languages with automatic system/browser language detection; manual choice is remembered on the device. Arabic, Hebrew, Persian, Urdu, Pashto, Kurdish and Sindhi use right-to-left layout.
 - Remove winner (no-repeat picking), shuffle, fullscreen presentation mode, classroom and lunch presets.
 - Hosted free on Cloudflare Pages; `deploy.py` publishes `index.html` via the Pages direct-upload API.
 
