@@ -14,6 +14,8 @@ FILES = {
     "/robots.txt": ("robots.txt", "text/plain; charset=utf-8", "txt"),
     "/sitemap.xml": ("sitemap.xml", "application/xml; charset=utf-8", "xml"),
 }
+for jf in sorted((here / "lang").glob("*.json")):
+    FILES[f"/lang/{jf.name}"] = (f"lang/{jf.name}", "application/json; charset=utf-8", "json")
 spec, manifest = [], {}
 for route, (name, ctype, ext) in FILES.items():
     data = (here / name).read_bytes()

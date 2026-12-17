@@ -1,0 +1,5 @@
+run1 dns=0.001225 connect=0.001447 tls=0.177169 ttfb=1.132684 total=1.205956 size=39620 speed=32853
+run2 dns=0.000615 connect=0.000747 tls=0.106802 ttfb=0.798446 total=0.915730 size=39713 speed=43367
+run3 dns=0.000606 connect=0.000740 tls=0.107978 ttfb=0.804240 total=0.951629 size=39607 speed=41620
+run4 dns=0.000542 connect=0.000676 tls=0.106308 ttfb=1.093103 total=1.266084 size=39672 speed=31334
+run5 dns=0.000575 connect=0.000705 tls=0.107322 ttfb=0.852672 total=0.970406 size=39607 speed=40814
