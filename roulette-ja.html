@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無料ランダムルーレット — 抽選・授業の指名に</title>
+<meta name="description" content="無料のランダムルーレット。抽選、授業の指名、決定に使えます。100言語対応、端末内だけで動作、登録不要。">
+<link rel="canonical" href="https://wheelspinnertools.pages.dev/roulette-ja">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="CEtZcG_wT-U1Sp3H7lhH7axDzn2BFBeJaNwWCWHLFNQ">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Spinner Tools">
+<meta property="og:title" content="Wheel Spinner — Free Random Name Picker">
+<meta property="og:description" content="Free random wheel for classroom name picking, raffles, draws and decisions. Entries stay on your device; everything runs locally in your browser.">
+<meta property="og:url" content="https://wheelspinnertools.pages.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Wheel Spinner — Free Random Name Picker">
+<meta name="twitter:description" content="Free random wheel for classroom name picking, raffles, draws and decisions. Entries stay on your device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A1%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Wheel Spinner Tools","url":"https://wheelspinnertools.pages.dev/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free random wheel for classroom name picking, raffles, draws and decisions. Entries stay on your device; everything runs locally in your browser.","inLanguage":["zh-Hant","zh-Hans","en","es","pt","fr","de","it","nl","ja","ko"]}
+</script>
+<style>
+:root{--bg:#0f1226;--card:#1a1e3a;--ink:#f4f5ff;--mut:#a7abd0;--acc:#ffb020}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto}
+h1{font-size:20px;margin:0}main{max-width:1100px;margin:auto;padding:10px 20px 40px;display:grid;grid-template-columns:1fr 340px;gap:20px}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+.stage{background:var(--card);border-radius:16px;padding:20px;text-align:center;position:relative}
+.pointer{font-size:28px;line-height:1;color:var(--acc)}
+canvas{max-width:100%;height:auto;cursor:pointer}
+button{background:var(--acc);border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
+button.ghost{background:#2a2f57;color:var(--ink);font-weight:500;padding:9px 14px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.panel{background:var(--card);border-radius:16px;padding:16px}
+textarea{width:100%;height:300px;background:#12152e;color:var(--ink);border:1px solid #333a6e;border-radius:10px;padding:10px;font-size:15px}
+label{color:var(--mut);font-size:13px;display:block;margin-bottom:6px}
+#winner{font-size:26px;font-weight:800;min-height:36px;margin:10px 0;color:var(--acc)}
+footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-size:13px}
+select{background:#2a2f57;color:var(--ink);border:0;border-radius:8px;padding:6px}
+</style>
+<script>(function(){try{var C=["af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "ceb", "co", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fil", "fr", "ga", "gl", "gu", "ha", "he", "hi", "hr", "ht", "hu", "hy", "id", "ig", "is", "it", "ja", "jv", "ka", "kk", "km", "kn", "ko", "ku", "ky", "lb", "lo", "lt", "lv", "mg", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "nb", "ne", "nl", "ny", "or", "pa", "pl", "ps", "pt", "ro", "ru", "rw", "sd", "si", "sk", "sl", "sm", "sn", "so", "sq", "sr", "st", "su", "sv", "sw", "ta", "te", "tg", "th", "tr", "uk", "ur", "uz", "vi", "xh", "yo", "zh-Hans", "zh-Hant", "zu"];var c=localStorage.getItem('ws-lang');if(!c){var p=navigator.languages||[navigator.language||'en'];for(var i=0;i<p.length;i++){var t=String(p[i]).toLowerCase();if(t.indexOf('zh')===0){c=(t.indexOf('hant')>=0||/(^|[-_])(tw|hk|mo)([-_]|$)/.test(t))?'zh-Hant':'zh-Hans';break}var b=t.split('-')[0];if(b==='no')b='nb';if(b==='tl')b='fil';if(C.indexOf(b)>=0){c=b;break}}}if(!c)c='en';var l=document.createElement('link');l.rel='preload';l.as='fetch';l.href='lang/'+c+'.json';l.crossOrigin='anonymous';document.head.appendChild(l)}catch(e){}})();</script>
+</head>
+<body>
+<header><h1 id="h1">🎡 Wheel Spinner</h1>
+<select id="lang" aria-label="Language"></select></header>
+<main>
+<section class="stage">
+<div class="pointer">▼</div>
+<canvas id="wheel" width="560" height="560" title="Spin"></canvas>
+<div id="winner"></div>
+<button id="spin">開始轉動</button>
+<div class="row">
+<button class="ghost" id="remove">移除得獎者</button>
+<button class="ghost" id="shuffle">打亂名單</button>
+<button class="ghost" id="full">全屏投屏</button>
+</div>
+</section>
+<aside class="panel">
+<label id="lbl">名單（每行一項，只儲存在此裝置）</label>
+<textarea id="entries"></textarea>
+<div class="row"><button class="ghost" id="presetClass">課堂點名範例</button><button class="ghost" id="presetFood">午餐範例</button></div>
+</aside>
+</main>
+<section style="max-width:1100px;margin:auto;padding:0 20px 10px;color:#a7abd0"><h2 style="color:#f4f5ff;font-size:18px">🎡 ランダムルーレット</h2><p>リストを貼って回すだけ。抽選、授業の指名、日常の決定に便利です。当選者を削除して次の抽選もできます。</p></section>
+<footer id="foot">全部本地運算：名單不會上傳到任何伺服器。適合課堂點名、抽獎、抽籤與日常決定。 <a href="about.html" style="color:inherit">About</a> · <a href="how-to-use.html" style="color:inherit">How to use</a> · <a href="privacy.html" style="color:inherit">Privacy</a></footer>
+<script>
+const $=id=>document.getElementById(id),cv=$('wheel'),ctx=cv.getContext('2d');
+const colors=['#ef476f','#ffd166','#06d6a0','#118ab2','#9b5de5','#f15bb5','#00bbf9','#f3722c','#43aa8b','#577590'];
+let angle=0,spinning=false,lastWinner=null;
+const saved=localStorage.getItem('ws-entries');
+$('entries').value=saved||'小明\n小華\n小美\n阿強\n阿玲\n阿傑\n小芬\n大偉';
+function items(){return $('entries').value.split('\n').map(s=>s.trim()).filter(Boolean)}
+function draw(){
+ const list=items(),n=Math.max(list.length,1),cx=280,cy=280,r=268,seg=2*Math.PI/n;
+ ctx.clearRect(0,0,560,560);
+ for(let i=0;i<n;i++){
+  ctx.beginPath();ctx.moveTo(cx,cy);
+  ctx.arc(cx,cy,r,angle+i*seg,angle+(i+1)*seg);ctx.closePath();
+  ctx.fillStyle=colors[i%colors.length];ctx.fill();
+  ctx.strokeStyle='#0f1226';ctx.lineWidth=2;ctx.stroke();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle+(i+.5)*seg);
+  ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='bold 20px system-ui';
+  ctx.fillText((list[i]||'').slice(0,14),r-14,7);ctx.restore();
+ }
+ ctx.beginPath();ctx.arc(cx,cy,42,0,2*Math.PI);ctx.fillStyle='#1a1e3a';ctx.fill();
+ ctx.fillStyle='#ffb020';ctx.font='bold 18px system-ui';ctx.textAlign='center';ctx.fillText('SPIN',cx,cy+6);
+}
+function spin(){
+ const list=items();if(spinning||list.length<2)return;spinning=true;$('winner').textContent='';
+ const target=Math.floor(Math.random()*list.length),seg=2*Math.PI/list.length;
+ // pointer at top (-90deg); centre of target segment must land there
+ const desired=(-Math.PI/2)-(target+.5)*seg;
+ const turns=6*2*Math.PI,start=angle;
+ let end=desired;while(end<start+turns)end+=2*Math.PI;
+ const t0=performance.now(),dur=4500;
+ (function frame(t){
+   const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
+   angle=start+(end-start)*e;draw();
+   if(p<1)requestAnimationFrame(frame);
+   else{spinning=false;lastWinner=list[target];$('winner').textContent='🎉 '+lastWinner;}
+ })(t0);
+}
+$('spin').onclick=spin;cv.onclick=spin;
+$('entries').oninput=()=>{localStorage.setItem('ws-entries',$('entries').value);draw()};
+$('remove').onclick=()=>{if(!lastWinner)return;
+ $('entries').value=items().filter(x=>x!==lastWinner).join('\n');
+ lastWinner=null;$('winner').textContent='';$('entries').dispatchEvent(new Event('input'))};
+$('shuffle').onclick=()=>{const a=items();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ $('entries').value=a.join('\n');$('entries').dispatchEvent(new Event('input'))};
+$('full').onclick=()=>document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+$('presetClass').onclick=()=>{$('entries').value=Array.from({length:30},(_,i)=>(T[curLang]||T.en||{student:'Student'}).student+' '+(i+1)).join('\n');$('entries').dispatchEvent(new Event('input'))};
+$('presetFood').onclick=()=>{$('entries').value=(T[curLang]||T.en||{food:[]}).food.join('\n');$('entries').dispatchEvent(new Event('input'))};
+const T={};
+const NAMES={"en": "English", "zh-Hant": "繁體中文", "zh-Hans": "简体中文", "es": "Español", "pt": "Português", "fr": "Français", "de": "Deutsch", "it": "Italiano", "nl": "Nederlands", "ja": "日本語", "ko": "한국어", "id": "Bahasa Indonesia", "ms": "Bahasa Melayu", "vi": "Tiếng Việt", "th": "ไทย", "hi": "हिन्दी", "ar": "العربية", "tr": "Türkçe", "ru": "Русский", "pl": "Polski", "bg": "Български", "bn": "বাংলা", "cs": "Čeština", "da": "Dansk", "el": "Ελληνικά", "fa": "فارسی", "fi": "Suomi", "gu": "ગુજરાતી", "he": "עברית", "hu": "Magyar", "mr": "मराठी", "nb": "Norsk bokmål", "pa": "ਪੰਜਾਬੀ", "ro": "Română", "sk": "Slovenčina", "sv": "Svenska", "ta": "தமிழ்", "te": "తెలుగు", "uk": "Українська", "ur": "اردو", "af": "Afrikaans", "am": "አማርኛ", "ca": "Català", "fil": "Filipino", "ha": "Hausa", "hr": "Hrvatski", "ig": "Igbo", "km": "ខ្មែរ", "kn": "ಕನ್ನಡ", "lo": "ລາວ", "lt": "Lietuvių", "ml": "മലയാളം", "my": "မြန်မာ", "ne": "नेपाली", "si": "සිංහල", "sl": "Slovenščina", "sr": "Српски", "sw": "Kiswahili", "yo": "Yorùbá", "zu": "isiZulu", "az": "Azərbaycan", "be": "Беларуская", "bs": "Bosanski", "cy": "Cymraeg", "et": "Eesti", "eu": "Euskara", "ga": "Gaeilge", "gl": "Galego", "hy": "Հայերեն", "is": "Íslenska", "ka": "ქართული", "kk": "Қазақша", "ky": "Кыргызча", "lv": "Latviešu", "mk": "Македонски", "mn": "Монгол", "mt": "Malti", "sq": "Shqip", "tg": "Тоҷикӣ", "uz": "Oʻzbek", "as": "অসমীয়া", "ceb": "Cebuano", "co": "Corsu", "ht": "Kreyòl ayisyen", "jv": "Basa Jawa", "ku": "Kurdî", "lb": "Lëtzebuergesch", "mg": "Malagasy", "mi": "Te reo Māori", "ny": "Chichewa", "or": "ଓଡ଼ିଆ", "ps": "پښتو", "rw": "Kinyarwanda", "sd": "سنڌي", "sm": "Gagana Sāmoa", "sn": "chiShona", "so": "Soomaali", "st": "Sesotho", "su": "Basa Sunda", "xh": "isiXhosa"};
+let curLang='en';
+function detectLang(){
+ const savedLang=localStorage.getItem('ws-lang');
+ if(savedLang&&NAMES[savedLang])return savedLang;
+ const prefs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+ for(const raw of prefs){
+  const tag=String(raw).toLowerCase();
+  if(tag.startsWith('zh')){
+   if(tag.includes('hant')||/(^|[-_])(tw|hk|mo)([-_]|$)/.test(tag))return 'zh-Hant';
+   return 'zh-Hans';
+  }
+  let base=tag.split('-')[0];
+  if(base==='no')base='nb';if(base==='tl')base='fil';
+  if(NAMES[base])return base;
+ }
+ return 'en';
+}
+function applyLang(code){
+ curLang=NAMES[code]?code:'en';
+ const t=T[curLang];
+ if(t){renderLang(t);return}
+ if(T.en)renderLang(T.en);
+ const want=curLang;fetch('lang/'+want+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(obj=>{T[want]=obj;if(curLang===want)renderLang(obj)}).catch(()=>{});
+}
+function renderLang(t){
+ document.documentElement.lang=curLang;
+ document.documentElement.dir=['ar','he','fa','ur','ps','ku','sd'].includes(curLang)?'rtl':'ltr';
+ document.title=t.title;
+ const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=t.desc;
+ for(const k of ['h1','spin','remove','shuffle','full','lbl','presetClass','presetFood','foot'])$(k).textContent=t[k];
+ $('lang').value=curLang;
+}
+$('lang').innerHTML=Object.keys(NAMES).map(k=>`<option value="${k}">${NAMES[k]}</option>`).join('');
+$('lang').onchange=e=>{localStorage.setItem('ws-lang',e.target.value);applyLang(e.target.value)};
+applyLang(localStorage.getItem('ws-lang')?detectLang():'ja');
+draw();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"e13ede8c4fcd41c682c62712b577fda7"}'></script>
+</body>
+</html>
