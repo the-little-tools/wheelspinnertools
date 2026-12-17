@@ -14,7 +14,13 @@ FILES = {
     "/robots.txt": ("robots.txt", "text/plain; charset=utf-8", "txt"),
     "/sitemap.xml": ("sitemap.xml", "application/xml; charset=utf-8", "xml"),
     "/sw.js": ("sw.js", "application/javascript; charset=utf-8", "js"),
+    "/about.html": ("about.html", "text/html; charset=utf-8", "html"),
+    "/how-to-use.html": ("how-to-use.html", "text/html; charset=utf-8", "html"),
+    "/privacy.html": ("privacy.html", "text/html; charset=utf-8", "html"),
 }
+for kf in here.glob("*.txt"):
+    if kf.name != "robots.txt":
+        FILES[f"/{kf.name}"] = (kf.name, "text/plain; charset=utf-8", "txt")
 for jf in sorted((here / "lang").glob("*.json")):
     FILES[f"/lang/{jf.name}"] = (f"lang/{jf.name}", "application/json; charset=utf-8", "json")
 spec, manifest = [], {}
