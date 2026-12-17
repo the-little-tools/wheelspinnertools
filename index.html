@@ -38,6 +38,7 @@ label{color:var(--mut);font-size:13px;display:block;margin-bottom:6px}
 footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-size:13px}
 select{background:#2a2f57;color:var(--ink);border:0;border-radius:8px;padding:6px}
 </style>
+<script>(function(){try{var C=["af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "ceb", "co", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fil", "fr", "ga", "gl", "gu", "ha", "he", "hi", "hr", "ht", "hu", "hy", "id", "ig", "is", "it", "ja", "jv", "ka", "kk", "km", "kn", "ko", "ku", "ky", "lb", "lo", "lt", "lv", "mg", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "nb", "ne", "nl", "ny", "or", "pa", "pl", "ps", "pt", "ro", "ru", "rw", "sd", "si", "sk", "sl", "sm", "sn", "so", "sq", "sr", "st", "su", "sv", "sw", "ta", "te", "tg", "th", "tr", "uk", "ur", "uz", "vi", "xh", "yo", "zh-Hans", "zh-Hant", "zu"];var c=localStorage.getItem('ws-lang');if(!c){var p=navigator.languages||[navigator.language||'en'];for(var i=0;i<p.length;i++){var t=String(p[i]).toLowerCase();if(t.indexOf('zh')===0){c=(t.indexOf('hant')>=0||/(^|[-_])(tw|hk|mo)([-_]|$)/.test(t))?'zh-Hant':'zh-Hans';break}var b=t.split('-')[0];if(b==='no')b='nb';if(b==='tl')b='fil';if(C.indexOf(b)>=0){c=b;break}}}if(!c)c='en';var l=document.createElement('link');l.rel='preload';l.as='fetch';l.href='lang/'+c+'.json';l.crossOrigin='anonymous';document.head.appendChild(l)}catch(e){}})();</script>
 </head>
 <body>
 <header><h1 id="h1">🎡 Wheel Spinner</h1>
@@ -106,9 +107,9 @@ $('remove').onclick=()=>{if(!lastWinner)return;
 $('shuffle').onclick=()=>{const a=items();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  $('entries').value=a.join('\n');$('entries').dispatchEvent(new Event('input'))};
 $('full').onclick=()=>document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
-$('presetClass').onclick=()=>{$('entries').value=Array.from({length:30},(_,i)=>(T[curLang]||T.en).student+' '+(i+1)).join('\n');$('entries').dispatchEvent(new Event('input'))};
-$('presetFood').onclick=()=>{$('entries').value=(T[curLang]||T.en).food.join('\n');$('entries').dispatchEvent(new Event('input'))};
-const T={"en": {"name": "English", "title": "Wheel Spinner — Free Random Picker Wheel", "desc": "Free random wheel spinner for raffles, classroom name picking, giveaways and decisions. Entries stay on your device.", "h1": "🎡 Wheel Spinner", "spin": "Spin", "remove": "Remove winner", "shuffle": "Shuffle", "full": "Fullscreen", "lbl": "Entries (one per line, stored only on this device)", "presetClass": "Classroom example", "presetFood": "Lunch example", "foot": "Everything runs locally: your entries are never uploaded. Great for classroom picking, raffles, draws and everyday decisions.", "student": "Student", "food": ["Noodles", "Rice bowl", "Sushi", "Burger", "Salad", "Soup", "Pasta", "Sandwich"]}, "zh-Hant": {"name": "繁體中文", "title": "Wheel Spinner — 隨機轉盤 | 免費抽籤、點名、抽獎", "desc": "免費隨機轉盤：抽籤、課堂點名、抽獎、決定午餐。名單只儲存在你的裝置，本地運算，不上傳。", "h1": "🎡 Wheel Spinner 隨機轉盤", "spin": "開始轉動", "remove": "移除得獎者", "shuffle": "打亂名單", "full": "全屏投屏", "lbl": "名單（每行一項，只儲存在此裝置）", "presetClass": "課堂點名範例", "presetFood": "午餐範例", "foot": "全部本地運算：名單不會上傳到任何伺服器。適合課堂點名、抽獎、抽籤與日常決定。", "student": "學生", "food": ["雲吞麵", "燒味飯", "壽司", "漢堡", "沙律", "粥", "意粉", "米線"]}, "zh-Hans": {"name": "简体中文", "title": "Wheel Spinner — 随机转盘 | 免费抽签、点名、抽奖", "desc": "免费随机转盘：抽签、课堂点名、抽奖、决定午餐。名单只储存在你的装置，本地运算，不上传。", "h1": "🎡 Wheel Spinner 随机转盘", "spin": "开始转动", "remove": "移除得奖者", "shuffle": "打乱名单", "full": "全屏投屏", "lbl": "名单（每行一项，只储存在此装置）", "presetClass": "课堂点名范例", "presetFood": "午餐范例", "foot": "全部本地运算：名单不会上传到任何服务器。适合课堂点名、抽奖、抽签与日常决定。", "student": "学生", "food": ["云吞面", "烧味饭", "寿司", "汉堡", "沙拉", "粥", "意面", "米线"]}};
+$('presetClass').onclick=()=>{$('entries').value=Array.from({length:30},(_,i)=>(T[curLang]||T.en||{student:'Student'}).student+' '+(i+1)).join('\n');$('entries').dispatchEvent(new Event('input'))};
+$('presetFood').onclick=()=>{$('entries').value=(T[curLang]||T.en||{food:[]}).food.join('\n');$('entries').dispatchEvent(new Event('input'))};
+const T={};
 const NAMES={"en": "English", "zh-Hant": "繁體中文", "zh-Hans": "简体中文", "es": "Español", "pt": "Português", "fr": "Français", "de": "Deutsch", "it": "Italiano", "nl": "Nederlands", "ja": "日本語", "ko": "한국어", "id": "Bahasa Indonesia", "ms": "Bahasa Melayu", "vi": "Tiếng Việt", "th": "ไทย", "hi": "हिन्दी", "ar": "العربية", "tr": "Türkçe", "ru": "Русский", "pl": "Polski", "bg": "Български", "bn": "বাংলা", "cs": "Čeština", "da": "Dansk", "el": "Ελληνικά", "fa": "فارسی", "fi": "Suomi", "gu": "ગુજરાતી", "he": "עברית", "hu": "Magyar", "mr": "मराठी", "nb": "Norsk bokmål", "pa": "ਪੰਜਾਬੀ", "ro": "Română", "sk": "Slovenčina", "sv": "Svenska", "ta": "தமிழ்", "te": "తెలుగు", "uk": "Українська", "ur": "اردو", "af": "Afrikaans", "am": "አማርኛ", "ca": "Català", "fil": "Filipino", "ha": "Hausa", "hr": "Hrvatski", "ig": "Igbo", "km": "ខ្មែរ", "kn": "ಕನ್ನಡ", "lo": "ລາວ", "lt": "Lietuvių", "ml": "മലയാളം", "my": "မြန်မာ", "ne": "नेपाली", "si": "සිංහල", "sl": "Slovenščina", "sr": "Српски", "sw": "Kiswahili", "yo": "Yorùbá", "zu": "isiZulu", "az": "Azərbaycan", "be": "Беларуская", "bs": "Bosanski", "cy": "Cymraeg", "et": "Eesti", "eu": "Euskara", "ga": "Gaeilge", "gl": "Galego", "hy": "Հայերեն", "is": "Íslenska", "ka": "ქართული", "kk": "Қазақша", "ky": "Кыргызча", "lv": "Latviešu", "mk": "Македонски", "mn": "Монгол", "mt": "Malti", "sq": "Shqip", "tg": "Тоҷикӣ", "uz": "Oʻzbek", "as": "অসমীয়া", "ceb": "Cebuano", "co": "Corsu", "ht": "Kreyòl ayisyen", "jv": "Basa Jawa", "ku": "Kurdî", "lb": "Lëtzebuergesch", "mg": "Malagasy", "mi": "Te reo Māori", "ny": "Chichewa", "or": "ଓଡ଼ିଆ", "ps": "پښتو", "rw": "Kinyarwanda", "sd": "سنڌي", "sm": "Gagana Sāmoa", "sn": "chiShona", "so": "Soomaali", "st": "Sesotho", "su": "Basa Sunda", "xh": "isiXhosa"};
 let curLang='en';
 function detectLang(){
@@ -131,7 +132,7 @@ function applyLang(code){
  curLang=NAMES[code]?code:'en';
  const t=T[curLang];
  if(t){renderLang(t);return}
- renderLang(T.en);
+ if(T.en)renderLang(T.en);
  const want=curLang;fetch('lang/'+want+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(obj=>{T[want]=obj;if(curLang===want)renderLang(obj)}).catch(()=>{});
 }
 function renderLang(t){
@@ -147,5 +148,6 @@ $('lang').onchange=e=>{localStorage.setItem('ws-lang',e.target.value);applyLang(
 applyLang(detectLang());
 draw();
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>

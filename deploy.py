@@ -13,6 +13,7 @@ FILES = {
     "/index.html": ("index.html", "text/html; charset=utf-8", "html"),
     "/robots.txt": ("robots.txt", "text/plain; charset=utf-8", "txt"),
     "/sitemap.xml": ("sitemap.xml", "application/xml; charset=utf-8", "xml"),
+    "/sw.js": ("sw.js", "application/javascript; charset=utf-8", "js"),
 }
 for jf in sorted((here / "lang").glob("*.json")):
     FILES[f"/lang/{jf.name}"] = (f"lang/{jf.name}", "application/json; charset=utf-8", "json")
@@ -25,10 +26,12 @@ for route, (name, ctype, ext) in FILES.items():
                  "gz": base64.b64encode(gzip.compress(data, 9)).decode()})
     manifest[route] = h
 
+headers_text = (here / "_headers").read_text() if (here / "_headers").exists() else ""
 code = """
 async () => {
   const SPEC = %s;
   const MANIFEST = %s;
+  const HEADERS = %s;
   const assets = [];
   for (const f of SPEC) {
     const gz = Uint8Array.from(atob(f.gz), c => c.charCodeAt(0));
@@ -48,10 +51,11 @@ async () => {
   const form = new FormData();
   form.append("manifest", JSON.stringify(MANIFEST));
   form.append("branch", "main");
+  form.append("_headers", HEADERS); form.append("headers", HEADERS);
   const dep = await cloudflare.request({method: "POST", path: `/accounts/${accountId}/pages/projects/wheelspinnertools/deployments`, body: form});
   return {stage: "done", id: dep.result.id, url: dep.result.url, environment: dep.result.environment};
 }
-""" % (json.dumps(spec), json.dumps(manifest))
+""" % (json.dumps(spec), json.dumps(manifest), json.dumps(headers_text))
 r = subprocess.run(["/opt/hatch/bin/cloudflare", "execute", "--arguments-json",
                     json.dumps({"code": code})], capture_output=True, text=True, timeout=280)
 print(r.stdout[-2000:])
