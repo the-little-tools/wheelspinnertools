@@ -43,7 +43,18 @@ select{background:#2a2f57;color:var(--ink);border:0;border-radius:8px;padding:6p
 </head>
 <body>
 <header><h1 id="h1">🎡 Wheel Spinner</h1>
-<select id="lang" aria-label="Language"></select></header>
+<div style="display:flex;gap:8px;align-items:center">
+<select id="lang" aria-label="Language"></select>
+<div style="position:relative">
+<button id="menuBtn" aria-haspopup="true" style="background:#ffb020;color:#1a1e3a;font-weight:700;border:0;border-radius:8px;padding:8px 14px;cursor:pointer">☰ Tools</button>
+<nav id="menu" style="display:none;position:absolute;right:0;top:44px;background:#1a1e3a;border:1px solid #333a6e;border-radius:12px;padding:8px;min-width:240px;z-index:50;box-shadow:0 12px 32px rgba(0,0,0,.5)">
+<a href="/" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🎡 Wheel Spinner</a>
+<a href="/classroom-name-picker" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🏫 Classroom Name Picker</a>
+<a href="/raffle-wheel" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🎟️ Raffle Wheel</a>
+<a href="/lunch-decision-wheel" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🍽️ Lunch Decision Wheel</a>
+<a href="/yes-or-no-wheel" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">✅ Yes or No Wheel</a>
+<a href="/random-team-generator" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">👥 Random Team Generator</a>
+</nav></div></div></header>
 <main>
 <section class="stage">
 <div class="pointer">▼</div>
@@ -62,6 +73,7 @@ select{background:#2a2f57;color:var(--ink);border:0;border-radius:8px;padding:6p
 <div class="row"><button class="ghost" id="presetClass">課堂點名範例</button><button class="ghost" id="presetFood">午餐範例</button></div>
 </aside>
 </main>
+<section id="toolPanel" style="max-width:1100px;margin:auto;padding:0 20px 14px"></section>
 <nav style="max-width:1100px;margin:auto;padding:6px 20px;color:#a7abd0;font-size:14px">Tools: <a href="/classroom-name-picker" style="color:inherit">Classroom Name Picker</a> · <a href="/raffle-wheel" style="color:inherit">Raffle Wheel</a> · <a href="/lunch-decision-wheel" style="color:inherit">Lunch Decision</a> · <a href="/yes-or-no-wheel" style="color:inherit">Yes or No</a> · <a href="/random-team-generator" style="color:inherit">Team Generator</a></nav>
 <footer id="foot">全部本地運算：名單不會上傳到任何伺服器。適合課堂點名、抽獎、抽籤與日常決定。 <a href="about.html" style="color:inherit">About</a> · <a href="how-to-use.html" style="color:inherit">How to use</a> · <a href="privacy.html" style="color:inherit">Privacy</a></footer>
 <script>
@@ -98,7 +110,7 @@ function spin(){
    const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
    angle=start+(end-start)*e;draw();
    if(p<1)requestAnimationFrame(frame);
-   else{spinning=false;lastWinner=list[target];$('winner').textContent='🎉 '+lastWinner;}
+   else{spinning=false;lastWinner=list[target];$('winner').textContent='🎉 '+lastWinner;if(window.onWinner)window.onWinner(lastWinner);}
  })(t0);
 }
 $('spin').onclick=spin;cv.onclick=spin;
@@ -142,13 +154,84 @@ function renderLang(t){
  document.documentElement.dir=['ar','he','fa','ur','ps','ku','sd'].includes(curLang)?'rtl':'ltr';
  if(!document.querySelector('meta[name="page-title"]'))document.title=t.title;
  const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=t.desc;
- for(const k of ['h1','spin','remove','shuffle','full','lbl','presetClass','presetFood','foot'])$(k).textContent=t[k];
+ for(const k of ['spin','remove','shuffle','full','lbl','presetClass','presetFood'])$(k).textContent=t[k];
+ const ph=document.querySelector('meta[name="page-h1"]');$('h1').textContent=ph?decodeURIComponent(ph.content):t.h1;
+ $('foot').innerHTML=t.foot+' <a href="about.html" style="color:inherit">About</a> · <a href="how-to-use.html" style="color:inherit">How to use</a> · <a href="privacy.html" style="color:inherit">Privacy</a>';
  $('lang').value=curLang;
 }
 $('lang').innerHTML=Object.keys(NAMES).map(k=>`<option value="${k}">${NAMES[k]}</option>`).join('');
 $('lang').onchange=e=>{localStorage.setItem('ws-lang',e.target.value);applyLang(e.target.value)};
 applyLang(detectLang());
 draw();
+// --- Tools menu ---
+$('menuBtn').onclick=e=>{e.stopPropagation();const m=$('menu');m.style.display=m.style.display==='none'?'block':'none'};
+document.addEventListener('click',()=>{$('menu').style.display='none'});
+// --- Per-tool functional panels ---
+(function(){
+ const tool=(document.querySelector('meta[name="page-tool"]')||{}).content;
+ const panel=$('toolPanel'); if(!tool||!panel)return;
+ const box=(title,inner)=>{panel.innerHTML=`<div style="background:#12152e;border:1px solid #333a6e;border-radius:14px;padding:16px"><h2 style="margin:0 0 10px;font-size:18px">${title}</h2>${inner}</div>`};
+ const setEntries=a=>{$('entries').value=a.join('\n');$('entries').dispatchEvent(new Event('input'))};
+ const history=[];
+ window.onWinner=w=>{history.unshift(w);const h=$('hist');if(h)h.innerHTML=history.map((x,i)=>`<li>${x}</li>`).join('')};
+ if(tool==='classroom'){
+  box('🏫 Classroom tools',`<div class="row" style="justify-content:flex-start">
+   <button class="ghost" id="tp30">30 students</button><button class="ghost" id="tp40">40 students</button>
+   <button class="ghost" id="tpClear">Clear picked history</button></div>
+   <p style="color:#a7abd0">Picked so far (use “Remove winner” after each pick so nobody is chosen twice):</p>
+   <ol id="hist" style="color:#f4f5ff"></ol>`);
+  $('tp30').onclick=()=>setEntries(Array.from({length:30},(_,i)=>'Student '+(i+1)));
+  $('tp40').onclick=()=>setEntries(Array.from({length:40},(_,i)=>'Student '+(i+1)));
+  $('tpClear').onclick=()=>{history.length=0;$('hist').innerHTML=''};
+ }
+ if(tool==='raffle'){
+  box('🎟️ Raffle rounds',`<label style="color:#a7abd0">Prize for this round</label>
+   <input id="prize" placeholder="e.g. Grand prize" style="width:100%;background:#0f1226;color:#f4f5ff;border:1px solid #333a6e;border-radius:8px;padding:9px;margin:6px 0 10px">
+   <p style="color:#a7abd0">Winners (spin, then “Remove winner” before the next prize):</p><ol id="hist"></ol>`);
+  window.onWinner=w=>{const pr=$('prize').value.trim();history.unshift(pr?`${w} — ${pr}`:w);$('hist').innerHTML=history.map(x=>`<li>${x}</li>`).join('')};
+ }
+ if(tool==='lunch'){
+  const FOOD={
+   '🇭🇰 Hong Kong':['叉燒飯','燒鵝飯','雲吞麵','牛腩麵','海南雞飯','菠蘿包','蛋撻','腸粉','煲仔飯','茶餐廳常餐'],
+   '🇨🇳 China':['盖浇饭','兰州拉面','饺子','麻辣烫','黄焖鸡米饭','炒饭','包子','火锅','烧烤','酸菜鱼'],
+   '🇬🇧 United Kingdom':['Fish and chips','Sandwich','Full English breakfast','Shepherd\'s pie','Bangers and mash','Chicken tikka masala','Jacket potato','Cornish pasty','Roast dinner','Beans on toast'],
+   '🇺🇸 United States':['Burger','Pizza','Tacos','BBQ ribs','Fried chicken','Mac and cheese','Hot dog','Pancakes','Clam chowder','Buffalo wings'],
+   '🇯🇵 Japan':['ラーメン','寿司','牛丼','カレーライス','うどん','とんかつ','お好み焼き','天丼','焼肉','オムライス'],
+   '🇰🇷 Korea':['비빔밥','김치찌개','불고기','떡볶이','삼겹살','냉면','치킨','김밥','된장찌개','잡채'],
+   '🇮🇳 India':['Butter chicken','Biryani','Masala dosa','Paneer tikka','Chole bhature','Dal makhani','Samosa','Pav bhaji','Rogan josh','Idli'],
+   '🇮🇹 Italy':['Pizza','Pasta carbonara','Lasagna','Risotto','Panini','Gnocchi','Minestrone','Focaccia','Osso buco','Tiramisu'],
+   '🇲🇽 Mexico':['Tacos','Burrito','Quesadilla','Pozole','Enchiladas','Tamales','Chilaquiles','Elote','Mole','Tostadas'],
+   '🇹🇭 Thailand':['ผัดไทย','ต้มยำกุ้ง','ข้าวมันไก่','ส้มตำ','แกงเขียวหวาน','ข้าวผัด','หมูปิ้ง','ก๋วยเตี๋ยว','มัสมั่น','ข้าวซอย']};
+  box('🍽️ What do people eat near you?',`<label style="color:#a7abd0">Choose a country / region — local dishes fill the wheel:</label>
+   <select id="country" style="display:block;margin:8px 0;width:100%;padding:10px">${Object.keys(FOOD).map(c=>`<option>${c}</option>`).join('')}</select>
+   <p style="color:#a7abd0">Then spin. Edit the list anytime to add your own favourites.</p>`);
+  const apply=()=>setEntries(FOOD[$('country').value]);
+  $('country').onchange=apply; apply();
+ }
+ if(tool==='yesno'){
+  box('✅ Decision mode',`<div class="row" style="justify-content:flex-start">
+   <button class="ghost" id="yn2">Yes / No</button><button class="ghost" id="yn3">Yes / No / Maybe</button>
+   <button class="ghost" id="ynAsk">Ask again (clear result)</button></div>
+   <p style="color:#a7abd0">Think of your question, spin once, accept the answer.</p>`);
+  $('yn2').onclick=()=>setEntries(['Yes','No','Yes','No','Yes','No']);
+  $('yn3').onclick=()=>setEntries(['Yes','No','Maybe','Yes','No','Maybe']);
+  $('ynAsk').onclick=()=>{$('winner').textContent=''};
+ }
+ if(tool==='team'){
+  box('👥 Make fair teams',`<label style="color:#a7abd0">Number of teams</label>
+   <input id="teamN" type="number" min="2" max="20" value="2" style="width:90px;background:#0f1226;color:#f4f5ff;border:1px solid #333a6e;border-radius:8px;padding:8px;margin:0 8px">
+   <button id="teamGo" style="background:#ffb020;color:#1a1e3a;font-weight:700;border:0;border-radius:8px;padding:9px 16px;cursor:pointer">Shuffle into teams</button>
+   <div id="teamOut" style="margin-top:12px"></div>
+   <p style="color:#a7abd0">Uses the names in the list above. Or spin the wheel to pick captains first.</p>`);
+  $('teamGo').onclick=()=>{
+   const names=items().slice();const n=Math.max(2,Math.min(20,parseInt($('teamN').value)||2));
+   for(let i=names.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[names[i],names[j]]=[names[j],names[i]]}
+   const teams=Array.from({length:n},()=>[]);names.forEach((x,i)=>teams[i%n].push(x));
+   $('teamOut').innerHTML=teams.map((t,i)=>`<div style="background:#0f1226;border:1px solid #333a6e;border-radius:10px;padding:10px;margin:6px 0"><b>Team ${i+1}</b> (${t.length}): ${t.join(', ')||'—'}</div>`).join('');
+  };
+ }
+})();
+
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"e13ede8c4fcd41c682c62712b577fda7"}'></script>
