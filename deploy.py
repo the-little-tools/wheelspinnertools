@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Deploy index.html, robots.txt and sitemap.xml to Cloudflare Pages project wheelspinnertools.
 
-The file contents are fetched from the public GitHub repo inside the Cloudflare
-connector code, so push to GitHub first, then run this. Usage: deploy.py [git-ref]
+File contents are gzip+base64 embedded in the connector code (plain base64 of
+index.html exceeds the OS argument-length limit) and decompressed there.
 """
-import base64, json, pathlib, subprocess, sys
+import base64, gzip, json, pathlib, subprocess, sys
 sys.path.insert(0, "/tmp/pylibs")
 import blake3
 
-ref = sys.argv[1] if len(sys.argv) > 1 else "main"
 here = pathlib.Path(__file__).parent
 FILES = {
     "/index.html": ("index.html", "text/html; charset=utf-8", "html"),
@@ -20,20 +19,19 @@ for route, (name, ctype, ext) in FILES.items():
     data = (here / name).read_bytes()
     b64 = base64.b64encode(data).decode()
     h = blake3.blake3((b64 + ext).encode()).hexdigest()[:32]
-    spec.append({"key": h, "name": name, "contentType": ctype, "size": len(data)})
+    spec.append({"key": h, "name": name, "contentType": ctype, "size": len(data),
+                 "gz": base64.b64encode(gzip.compress(data, 9)).decode()})
     manifest[route] = h
 
 code = """
 async () => {
   const SPEC = %s;
   const MANIFEST = %s;
-  const REF = %s;
   const assets = [];
   for (const f of SPEC) {
-    const url = `https://raw.githubusercontent.com/the-little-tools/wheelspinnertools/${REF}/${f.name}`;
-    const res = await fetch(url);
-    if (!res.ok) return {stage: "fetch", file: f.name, status: res.status};
-    const buf = new Uint8Array(await res.arrayBuffer());
+    const gz = Uint8Array.from(atob(f.gz), c => c.charCodeAt(0));
+    const stream = new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"));
+    const buf = new Uint8Array(await new Response(stream).arrayBuffer());
     if (buf.length !== f.size) return {stage: "size-mismatch", file: f.name, got: buf.length, want: f.size};
     let bin = "";
     for (let i = 0; i < buf.length; i += 8192) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 8192));
@@ -51,7 +49,7 @@ async () => {
   const dep = await cloudflare.request({method: "POST", path: `/accounts/${accountId}/pages/projects/wheelspinnertools/deployments`, body: form});
   return {stage: "done", id: dep.result.id, url: dep.result.url, environment: dep.result.environment};
 }
-""" % (json.dumps(spec), json.dumps(manifest), json.dumps(ref))
+""" % (json.dumps(spec), json.dumps(manifest))
 r = subprocess.run(["/opt/hatch/bin/cloudflare", "execute", "--arguments-json",
                     json.dumps({"code": code})], capture_output=True, text=True, timeout=280)
 print(r.stdout[-2000:])
