@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dice Roller Online — Roll 1 to 6 Dice</title>
+<meta name="description" content="Free online dice roller: roll up to 6 dice with animation and total. No sign-up, runs locally.">
+<link rel="canonical" href="https://wheelspinnertools.pages.dev/dice-roller">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="CEtZcG_wT-U1Sp3H7lhH7axDzn2BFBeJaNwWCWHLFNQ">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Spinner Tools">
+<meta property="og:title" content="Wheel Spinner — Free Random Name Picker">
+<meta property="og:description" content="Free random wheel for classroom name picking, raffles, draws and decisions. Entries stay on your device; everything runs locally in your browser.">
+<meta property="og:url" content="https://wheelspinnertools.pages.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Wheel Spinner — Free Random Name Picker">
+<meta name="twitter:description" content="Free random wheel for classroom name picking, raffles, draws and decisions. Entries stay on your device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A1%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Wheel Spinner Tools","url":"https://wheelspinnertools.pages.dev/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free random wheel for classroom name picking, raffles, draws and decisions. Entries stay on your device; everything runs locally in your browser.","inLanguage":["zh-Hant","zh-Hans","en","es","pt","fr","de","it","nl","ja","ko"]}
+</script>
+<style>
+:root{--bg:#0f1226;--card:#1a1e3a;--ink:#f4f5ff;--mut:#a7abd0;--acc:#ffb020}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto}
+h1{font-size:20px;margin:0}main{max-width:1100px;margin:auto;padding:10px 20px 40px;display:grid;grid-template-columns:1fr 340px;gap:20px}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+.stage{background:var(--card);border-radius:16px;padding:20px;text-align:center;position:relative}
+.pointer{font-size:28px;line-height:1;color:var(--acc)}
+canvas{max-width:100%;height:auto;cursor:pointer}
+button{background:var(--acc);border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
+button.ghost{background:#2a2f57;color:var(--ink);font-weight:500;padding:9px 14px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.panel{background:var(--card);border-radius:16px;padding:16px}
+textarea{width:100%;height:300px;background:#12152e;color:var(--ink);border:1px solid #333a6e;border-radius:10px;padding:10px;font-size:15px}
+label{color:var(--mut);font-size:13px;display:block;margin-bottom:6px}
+#winner{font-size:26px;font-weight:800;min-height:36px;margin:10px 0;color:var(--acc)}
+footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-size:13px}
+select{background:#2a2f57;color:var(--ink);border:0;border-radius:8px;padding:6px}
+</style>
+<script>(function(){try{var C=["af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "ceb", "co", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fil", "fr", "ga", "gl", "gu", "ha", "he", "hi", "hr", "ht", "hu", "hy", "id", "ig", "is", "it", "ja", "jv", "ka", "kk", "km", "kn", "ko", "ku", "ky", "lb", "lo", "lt", "lv", "mg", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "nb", "ne", "nl", "ny", "or", "pa", "pl", "ps", "pt", "ro", "ru", "rw", "sd", "si", "sk", "sl", "sm", "sn", "so", "sq", "sr", "st", "su", "sv", "sw", "ta", "te", "tg", "th", "tr", "uk", "ur", "uz", "vi", "xh", "yo", "zh-Hans", "zh-Hant", "zu"];var c=localStorage.getItem('ws-lang');if(!c){var p=navigator.languages||[navigator.language||'en'];for(var i=0;i<p.length;i++){var t=String(p[i]).toLowerCase();if(t.indexOf('zh')===0){c=(t.indexOf('hant')>=0||/(^|[-_])(tw|hk|mo)([-_]|$)/.test(t))?'zh-Hant':'zh-Hans';break}var b=t.split('-')[0];if(b==='no')b='nb';if(b==='tl')b='fil';if(C.indexOf(b)>=0){c=b;break}}}if(!c)c='en';var l=document.createElement('link');l.rel='preload';l.as='fetch';l.href='lang/'+c+'.json';l.crossOrigin='anonymous';document.head.appendChild(l)}catch(e){}})();</script>
+<meta name="page-title" content="1"><meta name="page-h1" content="%F0%9F%8E%B2%20Dice%20Roller"><meta name="page-tool" content="dice"></head>
+<body>
+<header><h1 id="h1">🎡 Wheel Spinner</h1>
+<div style="display:flex;gap:8px;align-items:center">
+<select id="lang" aria-label="Language"></select>
+<div style="position:relative">
+<button id="menuBtn" aria-haspopup="true" style="background:#ffb020;color:#1a1e3a;font-weight:700;border:0;border-radius:8px;padding:8px 14px;cursor:pointer">☰ Tools</button>
+<nav id="menu" style="display:none;position:absolute;right:0;top:44px;background:#1a1e3a;border:1px solid #333a6e;border-radius:12px;padding:8px;min-width:240px;z-index:50;box-shadow:0 12px 32px rgba(0,0,0,.5)">
+<a href="/" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🎡 Wheel Spinner</a>
+<a href="/classroom-name-picker" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🏫 Classroom Name Picker</a>
+<a href="/raffle-wheel" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🎟️ Raffle Wheel</a>
+<a href="/lunch-decision-wheel" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🍽️ Lunch Decision Wheel</a>
+<a href="/yes-or-no-wheel" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">✅ Yes or No Wheel</a>
+<a href="/random-team-generator" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">👥 Random Team Generator</a>
+<a href="/coin-flip" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🪙 Coin Flip</a>
+<a href="/dice-roller" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🎲 Dice Roller</a>
+<a href="/random-number-generator" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🔢 Random Number</a>
+</nav></div></div></header>
+<nav id="toolBar" style="max-width:1100px;margin:0 auto;padding:10px 20px 4px;display:flex;flex-wrap:wrap;gap:10px">
+<a href="/" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🎡</div><b>Wheel Spinner</b><div style="color:#a7abd0;font-size:13px">Random picker wheel</div></a>
+<a href="/classroom-name-picker" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🏫</div><b>Classroom Picker</b><div style="color:#a7abd0;font-size:13px">Pick a student fairly</div></a>
+<a href="/raffle-wheel" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🎟️</div><b>Raffle Wheel</b><div style="color:#a7abd0;font-size:13px">Prize draws & giveaways</div></a>
+<a href="/lunch-decision-wheel" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🍽️</div><b>Food Decider</b><div style="color:#a7abd0;font-size:13px">By country & diet filters</div></a>
+<a href="/yes-or-no-wheel" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🪙</div><b>Yes or No Coin</b><div style="color:#a7abd0;font-size:13px">Flip to decide</div></a>
+<a href="/random-team-generator" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">👥</div><b>Team Generator</b><div style="color:#a7abd0;font-size:13px">Fair random teams</div></a>
+<a href="/coin-flip" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🪙</div><b>Coin Flip</b><div style="color:#a7abd0;font-size:13px">Heads or tails</div></a>
+<a href="/dice-roller" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🎲</div><b>Dice Roller</b><div style="color:#a7abd0;font-size:13px">Roll 1–6 dice</div></a>
+<a href="/random-number-generator" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🔢</div><b>Random Number</b><div style="color:#a7abd0;font-size:13px">Pick a number in range</div></a>
+</nav>
+<main>
+<section class="stage">
+<div class="pointer">▼</div>
+<canvas id="wheel" width="560" height="560" title="Spin"></canvas>
+<div id="winner"></div>
+<button id="spin">開始轉動</button>
+<div class="row">
+<button class="ghost" id="remove">移除得獎者</button>
+<button class="ghost" id="shuffle">打亂名單</button>
+<button class="ghost" id="full">全屏投屏</button>
+</div>
+</section>
+<aside class="panel">
+<label id="lbl">名單（每行一項，只儲存在此裝置）</label>
+<textarea id="entries"></textarea>
+<div class="row"><button class="ghost" id="presetClass">課堂點名範例</button><button class="ghost" id="presetFood">午餐範例</button></div>
+</aside>
+</main>
+<section id="toolPanel" style="max-width:1100px;margin:auto;padding:0 20px 14px"></section>
+<nav style="max-width:1100px;margin:auto;padding:6px 20px;color:#a7abd0;font-size:14px">Tools: <a href="/classroom-name-picker" style="color:inherit">Classroom Name Picker</a> · <a href="/raffle-wheel" style="color:inherit">Raffle Wheel</a> · <a href="/lunch-decision-wheel" style="color:inherit">Lunch Decision</a> · <a href="/yes-or-no-wheel" style="color:inherit">Yes or No</a> · <a href="/random-team-generator" style="color:inherit">Team Generator</a></nav>
+<section style="max-width:1100px;margin:auto;padding:0 20px 10px;color:#a7abd0"><h2 style="color:#f4f5ff;font-size:18px">🎲 Dice Roller</h2><p>Roll one to six fair dice for board games and decisions, with the total shown.</p></section>
+<footer id="foot">全部本地運算：名單不會上傳到任何伺服器。適合課堂點名、抽獎、抽籤與日常決定。 <a href="about.html" style="color:inherit">About</a> · <a href="how-to-use.html" style="color:inherit">How to use</a> · <a href="privacy.html" style="color:inherit">Privacy</a></footer>
+<script>
+const $=id=>document.getElementById(id),cv=$('wheel'),ctx=cv.getContext('2d');
+const colors=['#ef476f','#ffd166','#06d6a0','#118ab2','#9b5de5','#f15bb5','#00bbf9','#f3722c','#43aa8b','#577590'];
+let angle=0,spinning=false,lastWinner=null;
+const saved=localStorage.getItem('ws-entries');
+const pagePreset=(document.querySelector('meta[name="page-entries"]')||{}).content;$('entries').value=pagePreset?decodeURIComponent(pagePreset):(saved||'小明\n小華\n小美\n阿強\n阿玲\n阿傑\n小芬\n大偉');
+function items(){return $('entries').value.split('\n').map(s=>s.trim()).filter(Boolean)}
+function draw(){
+ const list=items(),n=Math.max(list.length,1),cx=280,cy=280,r=268,seg=2*Math.PI/n;
+ ctx.clearRect(0,0,560,560);
+ for(let i=0;i<n;i++){
+  ctx.beginPath();ctx.moveTo(cx,cy);
+  ctx.arc(cx,cy,r,angle+i*seg,angle+(i+1)*seg);ctx.closePath();
+  ctx.fillStyle=colors[i%colors.length];ctx.fill();
+  ctx.strokeStyle='#0f1226';ctx.lineWidth=2;ctx.stroke();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle+(i+.5)*seg);
+  ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='bold 20px system-ui';
+  ctx.fillText((list[i]||'').slice(0,14),r-14,7);ctx.restore();
+ }
+ ctx.beginPath();ctx.arc(cx,cy,42,0,2*Math.PI);ctx.fillStyle='#1a1e3a';ctx.fill();
+ ctx.fillStyle='#ffb020';ctx.font='bold 18px system-ui';ctx.textAlign='center';ctx.fillText('SPIN',cx,cy+6);
+}
+function spin(){
+ const list=items();if(spinning||list.length<2)return;spinning=true;$('winner').textContent='';
+ const target=Math.floor(Math.random()*list.length),seg=2*Math.PI/list.length;
+ // pointer at top (-90deg); centre of target segment must land there
+ const desired=(-Math.PI/2)-(target+.5)*seg;
+ const turns=6*2*Math.PI,start=angle;
+ let end=desired;while(end<start+turns)end+=2*Math.PI;
+ const t0=performance.now(),dur=4500;
+ (function frame(t){
+   const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
+   angle=start+(end-start)*e;draw();
+   if(p<1)requestAnimationFrame(frame);
+   else{spinning=false;lastWinner=list[target];$('winner').textContent='🎉 '+lastWinner;if(window.onWinner)window.onWinner(lastWinner);}
+ })(t0);
+}
+$('spin').onclick=spin;cv.onclick=spin;
+$('entries').oninput=()=>{localStorage.setItem('ws-entries',$('entries').value);draw()};
+$('remove').onclick=()=>{if(!lastWinner)return;
+ $('entries').value=items().filter(x=>x!==lastWinner).join('\n');
+ lastWinner=null;$('winner').textContent='';$('entries').dispatchEvent(new Event('input'))};
+$('shuffle').onclick=()=>{const a=items();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ $('entries').value=a.join('\n');$('entries').dispatchEvent(new Event('input'))};
+$('full').onclick=()=>document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+$('presetClass').onclick=()=>{$('entries').value=Array.from({length:30},(_,i)=>(T[curLang]||T.en||{student:'Student'}).student+' '+(i+1)).join('\n');$('entries').dispatchEvent(new Event('input'))};
+$('presetFood').onclick=()=>{$('entries').value=(T[curLang]||T.en||{food:[]}).food.join('\n');$('entries').dispatchEvent(new Event('input'))};
+const T={};
+const NAMES={"en": "English", "zh-Hant": "繁體中文", "zh-Hans": "简体中文", "es": "Español", "pt": "Português", "fr": "Français", "de": "Deutsch", "it": "Italiano", "nl": "Nederlands", "ja": "日本語", "ko": "한국어", "id": "Bahasa Indonesia", "ms": "Bahasa Melayu", "vi": "Tiếng Việt", "th": "ไทย", "hi": "हिन्दी", "ar": "العربية", "tr": "Türkçe", "ru": "Русский", "pl": "Polski", "bg": "Български", "bn": "বাংলা", "cs": "Čeština", "da": "Dansk", "el": "Ελληνικά", "fa": "فارسی", "fi": "Suomi", "gu": "ગુજરાતી", "he": "עברית", "hu": "Magyar", "mr": "मराठी", "nb": "Norsk bokmål", "pa": "ਪੰਜਾਬੀ", "ro": "Română", "sk": "Slovenčina", "sv": "Svenska", "ta": "தமிழ்", "te": "తెలుగు", "uk": "Українська", "ur": "اردو", "af": "Afrikaans", "am": "አማርኛ", "ca": "Català", "fil": "Filipino", "ha": "Hausa", "hr": "Hrvatski", "ig": "Igbo", "km": "ខ្មែរ", "kn": "ಕನ್ನಡ", "lo": "ລາວ", "lt": "Lietuvių", "ml": "മലയാളം", "my": "မြန်မာ", "ne": "नेपाली", "si": "සිංහල", "sl": "Slovenščina", "sr": "Српски", "sw": "Kiswahili", "yo": "Yorùbá", "zu": "isiZulu", "az": "Azərbaycan", "be": "Беларуская", "bs": "Bosanski", "cy": "Cymraeg", "et": "Eesti", "eu": "Euskara", "ga": "Gaeilge", "gl": "Galego", "hy": "Հայերեն", "is": "Íslenska", "ka": "ქართული", "kk": "Қазақша", "ky": "Кыргызча", "lv": "Latviešu", "mk": "Македонски", "mn": "Монгол", "mt": "Malti", "sq": "Shqip", "tg": "Тоҷикӣ", "uz": "Oʻzbek", "as": "অসমীয়া", "ceb": "Cebuano", "co": "Corsu", "ht": "Kreyòl ayisyen", "jv": "Basa Jawa", "ku": "Kurdî", "lb": "Lëtzebuergesch", "mg": "Malagasy", "mi": "Te reo Māori", "ny": "Chichewa", "or": "ଓଡ଼ିଆ", "ps": "پښتو", "rw": "Kinyarwanda", "sd": "سنڌي", "sm": "Gagana Sāmoa", "sn": "chiShona", "so": "Soomaali", "st": "Sesotho", "su": "Basa Sunda", "xh": "isiXhosa"};
+let curLang='en';
+function detectLang(){
+ const savedLang=localStorage.getItem('ws-lang');
+ if(savedLang&&NAMES[savedLang])return savedLang;
+ const prefs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+ for(const raw of prefs){
+  const tag=String(raw).toLowerCase();
+  if(tag.startsWith('zh')){
+   if(tag.includes('hant')||/(^|[-_])(tw|hk|mo)([-_]|$)/.test(tag))return 'zh-Hant';
+   return 'zh-Hans';
+  }
+  let base=tag.split('-')[0];
+  if(base==='no')base='nb';if(base==='tl')base='fil';
+  if(NAMES[base])return base;
+ }
+ return 'en';
+}
+function applyLang(code){
+ curLang=NAMES[code]?code:'en';
+ const t=T[curLang];
+ if(t){renderLang(t);return}
+ if(T.en)renderLang(T.en);
+ const want=curLang;fetch('lang/'+want+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(obj=>{T[want]=obj;if(curLang===want)renderLang(obj)}).catch(()=>{});
+}
+function renderLang(t){
+ document.documentElement.lang=curLang;
+ document.documentElement.dir=['ar','he','fa','ur','ps','ku','sd'].includes(curLang)?'rtl':'ltr';
+ if(!document.querySelector('meta[name="page-title"]'))document.title=t.title;
+ const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=t.desc;
+ for(const k of ['spin','remove','shuffle','full','lbl','presetClass','presetFood'])$(k).textContent=t[k];
+ const ph=document.querySelector('meta[name="page-h1"]');$('h1').textContent=ph?decodeURIComponent(ph.content):t.h1;
+ $('foot').innerHTML=t.foot+' <a href="about.html" style="color:inherit">About</a> · <a href="how-to-use.html" style="color:inherit">How to use</a> · <a href="privacy.html" style="color:inherit">Privacy</a>';
+ $('lang').value=curLang;
+}
+$('lang').innerHTML=Object.keys(NAMES).map(k=>`<option value="${k}">${NAMES[k]}</option>`).join('');
+$('lang').onchange=e=>{localStorage.setItem('ws-lang',e.target.value);applyLang(e.target.value)};
+applyLang(localStorage.getItem('ws-lang')?detectLang():'en');
+draw();
+// --- Tools menu ---
+$('menuBtn').onclick=e=>{e.stopPropagation();const m=$('menu');m.style.display=m.style.display==='none'?'block':'none'};
+document.addEventListener('click',()=>{$('menu').style.display='none'});
+// --- Per-tool functional panels ---
+(function(){
+ const tool=(document.querySelector('meta[name="page-tool"]')||{}).content;
+ const panel=$('toolPanel'); if(!tool||!panel)return;
+ const box=(title,inner)=>{panel.innerHTML=`<div style="background:#12152e;border:1px solid #333a6e;border-radius:14px;padding:16px"><h2 style="margin:0 0 10px;font-size:18px">${title}</h2>${inner}</div>`};
+ const setEntries=a=>{$('entries').value=a.join('\n');$('entries').dispatchEvent(new Event('input'))};
+ const history=[];
+ window.onWinner=w=>{history.unshift(w);const h=$('hist');if(h)h.innerHTML=history.map((x,i)=>`<li>${x}</li>`).join('')};
+ if(tool==='classroom'){
+  box('🏫 Classroom tools',`<div class="row" style="justify-content:flex-start">
+   <button class="ghost" id="tp30">30 students</button><button class="ghost" id="tp40">40 students</button>
+   <button class="ghost" id="tpClear">Clear picked history</button></div>
+   <p style="color:#a7abd0">Picked so far (use “Remove winner” after each pick so nobody is chosen twice):</p>
+   <ol id="hist" style="color:#f4f5ff"></ol>`);
+  $('tp30').onclick=()=>setEntries(Array.from({length:30},(_,i)=>'Student '+(i+1)));
+  $('tp40').onclick=()=>setEntries(Array.from({length:40},(_,i)=>'Student '+(i+1)));
+  $('tpClear').onclick=()=>{history.length=0;$('hist').innerHTML=''};
+ }
+ if(tool==='raffle'){
+  box('🎟️ Raffle rounds',`<label style="color:#a7abd0">Prize for this round</label>
+   <input id="prize" placeholder="e.g. Grand prize" style="width:100%;background:#0f1226;color:#f4f5ff;border:1px solid #333a6e;border-radius:8px;padding:9px;margin:6px 0 10px">
+   <p style="color:#a7abd0">Winners (spin, then “Remove winner” before the next prize):</p><ol id="hist"></ol>`);
+  window.onWinner=w=>{const pr=$('prize').value.trim();history.unshift(pr?`${w} — ${pr}`:w);$('hist').innerHTML=history.map(x=>`<li>${x}</li>`).join('')};
+ }
+ if(tool==='lunch'){
+  // Food database: [dish, meal, flags] flags: p=pork b=beef v=vegetarian g=vegan h=halal-friendly s=spicy t=trending
+  const DB={
+   '🇭🇰 Hong Kong':[['叉燒飯','lunch','p'],['燒鵝飯','lunch',''],['雲吞麵','lunch','p'],['牛腩麵','lunch','b'],['海南雞飯','lunch','h'],['菠蘿包','breakfast','v'],['蛋撻','dessert','v'],['腸粉','breakfast',''],['煲仔飯','dinner','p'],['茶餐廳常餐','breakfast','p'],['車仔麵','lunch',''],['雞蛋仔','snack','vt'],['西多士','snack','v'],['咖喱魚蛋','snack','s']],
+   '🇨🇳 China':[['盖浇饭','lunch',''],['兰州拉面','lunch','bh'],['饺子','dinner','p'],['麻辣烫','dinner','s'],['黄焖鸡米饭','lunch','h'],['炒饭','lunch',''],['包子','breakfast','p'],['火锅','dinner','s'],['烧烤','dinner','st'],['酸菜鱼','dinner','s'],['凉皮','lunch','vs'],['螺蛳粉','lunch','st'],['煎饼果子','breakfast','v'],['糖葫芦','dessert','vgt']],
+   '🇬🇧 United Kingdom':[['Fish and chips','dinner','h'],['Sandwich','lunch',''],['Full English breakfast','breakfast','p'],['Shepherd\'s pie','dinner','b'],['Bangers and mash','dinner','p'],['Chicken tikka masala','dinner','hs'],['Jacket potato','lunch','v'],['Cornish pasty','lunch','b'],['Roast dinner','dinner','b'],['Beans on toast','breakfast','vg'],['Afternoon tea','snack','v'],['Sticky toffee pudding','dessert','v']],
+   '🇺🇸 United States':[['Burger','lunch','b'],['Pizza','dinner','v'],['Tacos','dinner','b'],['BBQ ribs','dinner','p'],['Fried chicken','dinner','h'],['Mac and cheese','lunch','v'],['Hot dog','lunch','p'],['Pancakes','breakfast','v'],['Buffalo wings','snack','hs'],['Avocado toast','breakfast','vgt'],['Cheesecake','dessert','v']],
+   '🇯🇵 Japan':[['ラーメン','lunch','p'],['寿司','dinner','h'],['牛丼','lunch','b'],['カレーライス','dinner',''],['うどん','lunch','v'],['とんかつ','dinner','p'],['お好み焼き','dinner',''],['天丼','lunch','h'],['焼肉','dinner','b'],['オムライス','lunch','v'],['たこ焼き','snack','t'],['抹茶パフェ','dessert','vt']],
+   '🇰🇷 Korea':[['비빔밥','lunch','b'],['김치찌개','dinner','ps'],['불고기','dinner','b'],['떡볶이','snack','s'],['삼겹살','dinner','p'],['냉면','lunch','b'],['치킨','dinner','ht'],['김밥','lunch',''],['된장찌개','dinner','v'],['잡채','dinner','v'],['호떡','dessert','v']],
+   '🇮🇳 India':[['Butter chicken','dinner','hs'],['Biryani','dinner','hs'],['Masala dosa','breakfast','vgs'],['Paneer tikka','dinner','vs'],['Chole bhature','lunch','vgs'],['Dal makhani','dinner','v'],['Samosa','snack','vgs'],['Pav bhaji','lunch','vs'],['Idli','breakfast','vg'],['Gulab jamun','dessert','v']],
+   '🇮🇹 Italy':[['Pizza margherita','dinner','v'],['Pasta carbonara','dinner','p'],['Lasagna','dinner','b'],['Risotto','dinner','v'],['Panini','lunch',''],['Gnocchi','dinner','v'],['Minestrone','lunch','vg'],['Focaccia','snack','vg'],['Tiramisu','dessert','v'],['Gelato','dessert','vt']],
+   '🇲🇽 Mexico':[['Tacos al pastor','dinner','ps'],['Burrito','lunch','b'],['Quesadilla','lunch','v'],['Pozole','dinner','ps'],['Enchiladas','dinner','s'],['Tamales','breakfast',''],['Chilaquiles','breakfast','vs'],['Elote','snack','vs'],['Churros','dessert','v']],
+   '🇹🇭 Thailand':[['ผัดไทย','lunch',''],['ต้มยำกุ้ง','dinner','hs'],['ข้าวมันไก่','lunch','h'],['ส้มตำ','lunch','s'],['แกงเขียวหวาน','dinner','hs'],['ข้าวผัด','lunch',''],['หมูปิ้ง','snack','p'],['มัสมั่น','dinner','bs'],['ข้าวเหนียวมะม่วง','dessert','vgt']],
+   '🇲🇾 Malaysia':[['Nasi lemak','breakfast','hs'],['Char kway teow','lunch',''],['Rendang','dinner','bhs'],['Satay','dinner','h'],['Roti canai','breakfast','vh'],['Laksa','lunch','hs'],['Nasi kandar','lunch','h'],['Cendol','dessert','vgt']],
+   '🇮🇩 Indonesia':[['Nasi goreng','lunch','h'],['Rendang','dinner','bhs'],['Sate ayam','dinner','h'],['Bakso','lunch','bh'],['Gado-gado','lunch','vgh'],['Mie goreng','lunch','h'],['Ayam geprek','lunch','hst']],
+   '🇹🇷 Türkiye':[['Kebab','dinner','bh'],['Pide','lunch','bh'],['Lahmacun','lunch','bh'],['Menemen','breakfast','vh'],['İskender','dinner','bh'],['Baklava','dessert','vh'],['Simit','breakfast','vgh']],
+   '🌍 Trending / 网红美食':[['Smash burger','lunch','bt'],['Birria tacos','dinner','bst'],['Korean corn dog','snack','t'],['Tanghulu 糖葫芦','dessert','vgt'],['Dubai chocolate','dessert','vt'],['Basque cheesecake','dessert','vt'],['Mala xiang guo 麻辣香锅','dinner','st'],['Cheese wheel pasta','dinner','vt'],['Soufflé pancakes','dessert','vt'],['Boba milk tea 珍珠奶茶','snack','vt']]};
+  box('🍽️ Food Decider — filter, then spin',`
+   <label style="color:#a7abd0">Country / region</label>
+   <select id="country" style="display:block;margin:6px 0 10px;width:100%;padding:10px">${Object.keys(DB).map(c=>`<option>${c}</option>`).join('')}</select>
+   <label style="color:#a7abd0">Meal</label>
+   <div class="row" id="mealRow" style="justify-content:flex-start;margin:6px 0 10px">
+    ${['all','breakfast','lunch','dinner','snack','dessert'].map((m,i)=>`<button class="ghost mealBtn" data-m="${m}" style="${i===0?'background:#ffb020;color:#1a1e3a':''}">${m}</button>`).join('')}
+   </div>
+   <label style="color:#a7abd0">Dietary filters</label>
+   <div style="display:flex;flex-wrap:wrap;gap:12px;margin:8px 0;color:#f4f5ff">
+    <label><input type="checkbox" id="fHalal"> Halal-friendly / no pork</label>
+    <label><input type="checkbox" id="fNoBeef"> No beef</label>
+    <label><input type="checkbox" id="fVeg"> Vegetarian</label>
+    <label><input type="checkbox" id="fVegan"> Vegan</label>
+    <label><input type="checkbox" id="fNoSpicy"> Not spicy</label>
+    <label><input type="checkbox" id="fTrend"> Trending only 🔥</label>
+   </div>
+   <p id="foodCount" style="color:#a7abd0"></p>
+   <div id="foodList" style="display:flex;flex-wrap:wrap;gap:8px"></div>`);
+  let meal='all';
+  const apply=()=>{
+   let list=DB[$('country').value].filter(d=>
+     (meal==='all'||d[1]===meal)&&
+     (!$('fHalal').checked||(!d[2].includes('p')))&&
+     (!$('fNoBeef').checked||!d[2].includes('b'))&&
+     (!$('fVeg').checked||d[2].includes('v'))&&
+     (!$('fVegan').checked||d[2].includes('g'))&&
+     (!$('fNoSpicy').checked||!d[2].includes('s'))&&
+     (!$('fTrend').checked||d[2].includes('t')));
+   if(list.length<2){$('foodCount').textContent='Only '+list.length+' dish matches — loosen a filter.';}
+   else{$('foodCount').textContent=list.length+' dishes match. They are on the wheel — spin to decide.';}
+   $('foodList').innerHTML=list.map(d=>`<span style="background:#0f1226;border:1px solid #333a6e;border-radius:999px;padding:6px 12px">${d[0]}${d[2].includes('t')?' 🔥':''}</span>`).join('');
+   if(list.length>=2)setEntries(list.map(d=>d[0]));
+  };
+  $('country').onchange=apply;
+  document.querySelectorAll('.mealBtn').forEach(b=>b.onclick=()=>{meal=b.dataset.m;
+    document.querySelectorAll('.mealBtn').forEach(x=>x.style.background='');b.style.background='#ffb020';b.style.color='#1a1e3a';apply()});
+  ['fHalal','fNoBeef','fVeg','fVegan','fNoSpicy','fTrend'].forEach(id=>$(id).onchange=apply);
+  apply();
+ }
+ if(tool==='yesno'||tool==='coin'){
+  const faces=tool==='yesno'?['YES','NO']:['HEADS','TAILS'];
+  document.querySelector('.stage').innerHTML=`
+   <div style="perspective:900px;margin:26px auto;width:230px;height:230px">
+    <div id="coin" style="width:230px;height:230px;position:relative;transform-style:preserve-3d;transition:transform 2.6s cubic-bezier(.2,.8,.3,1)">
+     <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb020 60%,#c77f00);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#5b3a00;border:8px solid #c77f00;backface-visibility:hidden">${faces[0]}</div>
+     <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#dfe6ff,#8fa3e8 60%,#4a5aa8);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#16205c;border:8px solid #4a5aa8;backface-visibility:hidden;transform:rotateY(180deg)">${faces[1]}</div>
+    </div></div>
+   <div id="winner" style="min-height:40px;font-size:30px;font-weight:800;text-align:center"></div>
+   <button id="flip" style="background:#ffb020;color:#1a1e3a;font-weight:800;border:0;border-radius:12px;padding:14px 34px;font-size:19px;cursor:pointer">🪙 Flip the coin</button>
+   <p id="tally" style="color:#a7abd0"></p>`;
+  document.querySelector('.panel').style.display='none';
+  let rot=0;const counts={};counts[faces[0]]=0;counts[faces[1]]=0;
+  $('flip').onclick=()=>{
+   const win=Math.random()<0.5?0:1;
+   rot+=1800+ (win?180:0) + (360-(rot%360))%360;
+   // land exactly: front face when rot%360==0, back when 180
+   const base=Math.ceil(rot/360)*360; rot=base+(win?180:0);
+   $('coin').style.transform=`rotateY(${rot}deg)`;
+   $('winner').textContent='';
+   setTimeout(()=>{counts[faces[win]]++;$('winner').textContent='🎉 '+faces[win];
+     $('tally').textContent=faces[0]+': '+counts[faces[0]]+' · '+faces[1]+': '+counts[faces[1]];},2650);
+  };
+ }
+ if(tool==='dice'){
+  document.querySelector('.stage').innerHTML=`
+   <div id="diceOut" style="font-size:110px;line-height:1.2;min-height:150px">🎲</div>
+   <div id="winner" style="min-height:40px;font-size:26px;font-weight:800"></div>
+   <label style="color:#a7abd0">Dice <input id="diceN" type="number" min="1" max="6" value="2" style="width:70px;background:#12152e;color:#f4f5ff;border:1px solid #333a6e;border-radius:8px;padding:8px"></label>
+   <button id="roll" style="background:#ffb020;color:#1a1e3a;font-weight:800;border:0;border-radius:12px;padding:14px 34px;font-size:19px;cursor:pointer;margin-left:10px">🎲 Roll</button>`;
+  document.querySelector('.panel').style.display='none';
+  const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+  $('roll').onclick=()=>{const n=Math.max(1,Math.min(6,parseInt($('diceN').value)||1));
+   let ticks=0;const iv=setInterval(()=>{$('diceOut').textContent=Array.from({length:n},()=>faces[Math.floor(Math.random()*6)]).join(' ');
+     if(++ticks>10){clearInterval(iv);const rolls=Array.from({length:n},()=>1+Math.floor(Math.random()*6));
+       $('diceOut').textContent=rolls.map(r=>faces[r-1]).join(' ');
+       $('winner').textContent='Total: '+rolls.reduce((a,b)=>a+b,0)+' ('+rolls.join(' + ')+')';}},70);};
+ }
+ if(tool==='number'){
+  document.querySelector('.stage').innerHTML=`
+   <div id="numOut" style="font-size:110px;font-weight:900;color:#ffb020;min-height:150px">?</div>
+   <label style="color:#a7abd0">From <input id="numMin" type="number" value="1" style="width:90px;background:#12152e;color:#f4f5ff;border:1px solid #333a6e;border-radius:8px;padding:8px"></label>
+   <label style="color:#a7abd0"> to <input id="numMax" type="number" value="100" style="width:90px;background:#12152e;color:#f4f5ff;border:1px solid #333a6e;border-radius:8px;padding:8px"></label>
+   <button id="numGo" style="background:#ffb020;color:#1a1e3a;font-weight:800;border:0;border-radius:12px;padding:14px 30px;font-size:19px;cursor:pointer;margin-left:10px">🔢 Pick</button>`;
+  document.querySelector('.panel').style.display='none';
+  $('numGo').onclick=()=>{let a=parseInt($('numMin').value)||0,b=parseInt($('numMax').value)||0;if(b<a)[a,b]=[b,a];
+   let ticks=0;const iv=setInterval(()=>{$('numOut').textContent=a+Math.floor(Math.random()*(b-a+1));
+     if(++ticks>12){clearInterval(iv);$('numOut').textContent=a+Math.floor(Math.random()*(b-a+1));}},60);};
+ }
+ if(tool==='team'){
+  box('👥 Make fair teams',`<label style="color:#a7abd0">Number of teams</label>
+   <input id="teamN" type="number" min="2" max="20" value="2" style="width:90px;background:#0f1226;color:#f4f5ff;border:1px solid #333a6e;border-radius:8px;padding:8px;margin:0 8px">
+   <button id="teamGo" style="background:#ffb020;color:#1a1e3a;font-weight:700;border:0;border-radius:8px;padding:9px 16px;cursor:pointer">Shuffle into teams</button>
+   <div id="teamOut" style="margin-top:12px"></div>
+   <p style="color:#a7abd0">Uses the names in the list above. Or spin the wheel to pick captains first.</p>`);
+  $('teamGo').onclick=()=>{
+   const names=items().slice();const n=Math.max(2,Math.min(20,parseInt($('teamN').value)||2));
+   for(let i=names.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[names[i],names[j]]=[names[j],names[i]]}
+   const teams=Array.from({length:n},()=>[]);names.forEach((x,i)=>teams[i%n].push(x));
+   $('teamOut').innerHTML=teams.map((t,i)=>`<div style="background:#0f1226;border:1px solid #333a6e;border-radius:10px;padding:10px;margin:6px 0"><b>Team ${i+1}</b> (${t.length}): ${t.join(', ')||'—'}</div>`).join('');
+  };
+ }
+})();
+
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"e13ede8c4fcd41c682c62712b577fda7"}'></script>
+</body>
+</html>

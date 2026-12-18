@@ -40,7 +40,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-si
 select{background:#2a2f57;color:var(--ink);border:0;border-radius:8px;padding:6px}
 </style>
 <script>(function(){try{var C=["af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "ceb", "co", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fil", "fr", "ga", "gl", "gu", "ha", "he", "hi", "hr", "ht", "hu", "hy", "id", "ig", "is", "it", "ja", "jv", "ka", "kk", "km", "kn", "ko", "ku", "ky", "lb", "lo", "lt", "lv", "mg", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "nb", "ne", "nl", "ny", "or", "pa", "pl", "ps", "pt", "ro", "ru", "rw", "sd", "si", "sk", "sl", "sm", "sn", "so", "sq", "sr", "st", "su", "sv", "sw", "ta", "te", "tg", "th", "tr", "uk", "ur", "uz", "vi", "xh", "yo", "zh-Hans", "zh-Hant", "zu"];var c=localStorage.getItem('ws-lang');if(!c){var p=navigator.languages||[navigator.language||'en'];for(var i=0;i<p.length;i++){var t=String(p[i]).toLowerCase();if(t.indexOf('zh')===0){c=(t.indexOf('hant')>=0||/(^|[-_])(tw|hk|mo)([-_]|$)/.test(t))?'zh-Hant':'zh-Hans';break}var b=t.split('-')[0];if(b==='no')b='nb';if(b==='tl')b='fil';if(C.indexOf(b)>=0){c=b;break}}}if(!c)c='en';var l=document.createElement('link');l.rel='preload';l.as='fetch';l.href='lang/'+c+'.json';l.crossOrigin='anonymous';document.head.appendChild(l)}catch(e){}})();</script>
-<meta name="page-title" content="1"><meta name="page-h1" content="%F0%9F%8E%A1%20Lunch%20Decision%20Wheel"><meta name="page-tool" content="lunch"><meta name="page-entries" content="Pizza%0ASushi%0ABurger%0ASalad%0ANoodles%0ATacos%0ASandwich%0ACurry"><meta name="page-title" content="1"><meta name="page-h1" content="%F0%9F%8E%A1%20Lunch%20Decision%20Wheel"><meta name="page-tool" content="lunch"></head>
+<meta name="page-title" content="1"><meta name="page-h1" content="%F0%9F%8E%A1%20Lunch%20Decision%20Wheel"><meta name="page-tool" content="lunch"><meta name="page-entries" content="Pizza%0ASushi%0ABurger%0ASalad%0ANoodles%0ATacos%0ASandwich%0ACurry"></head>
 <body>
 <header><h1 id="h1">🎡 Wheel Spinner</h1>
 <div style="display:flex;gap:8px;align-items:center">
@@ -54,7 +54,21 @@ select{background:#2a2f57;color:var(--ink);border:0;border-radius:8px;padding:6p
 <a href="/lunch-decision-wheel" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🍽️ Lunch Decision Wheel</a>
 <a href="/yes-or-no-wheel" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">✅ Yes or No Wheel</a>
 <a href="/random-team-generator" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">👥 Random Team Generator</a>
+<a href="/coin-flip" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🪙 Coin Flip</a>
+<a href="/dice-roller" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🎲 Dice Roller</a>
+<a href="/random-number-generator" style="display:block;padding:10px 12px;color:#f4f5ff;text-decoration:none;border-radius:8px">🔢 Random Number</a>
 </nav></div></div></header>
+<nav id="toolBar" style="max-width:1100px;margin:0 auto;padding:10px 20px 4px;display:flex;flex-wrap:wrap;gap:10px">
+<a href="/" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🎡</div><b>Wheel Spinner</b><div style="color:#a7abd0;font-size:13px">Random picker wheel</div></a>
+<a href="/classroom-name-picker" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🏫</div><b>Classroom Picker</b><div style="color:#a7abd0;font-size:13px">Pick a student fairly</div></a>
+<a href="/raffle-wheel" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🎟️</div><b>Raffle Wheel</b><div style="color:#a7abd0;font-size:13px">Prize draws & giveaways</div></a>
+<a href="/lunch-decision-wheel" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🍽️</div><b>Food Decider</b><div style="color:#a7abd0;font-size:13px">By country & diet filters</div></a>
+<a href="/yes-or-no-wheel" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🪙</div><b>Yes or No Coin</b><div style="color:#a7abd0;font-size:13px">Flip to decide</div></a>
+<a href="/random-team-generator" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">👥</div><b>Team Generator</b><div style="color:#a7abd0;font-size:13px">Fair random teams</div></a>
+<a href="/coin-flip" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🪙</div><b>Coin Flip</b><div style="color:#a7abd0;font-size:13px">Heads or tails</div></a>
+<a href="/dice-roller" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🎲</div><b>Dice Roller</b><div style="color:#a7abd0;font-size:13px">Roll 1–6 dice</div></a>
+<a href="/random-number-generator" style="flex:1 1 140px;background:#1a1e3a;border:1px solid #333a6e;border-radius:14px;padding:14px;color:#f4f5ff;text-decoration:none"><div style="font-size:26px">🔢</div><b>Random Number</b><div style="color:#a7abd0;font-size:13px">Pick a number in range</div></a>
+</nav>
 <main>
 <section class="stage">
 <div class="pointer">▼</div>
@@ -192,31 +206,109 @@ document.addEventListener('click',()=>{$('menu').style.display='none'});
   window.onWinner=w=>{const pr=$('prize').value.trim();history.unshift(pr?`${w} — ${pr}`:w);$('hist').innerHTML=history.map(x=>`<li>${x}</li>`).join('')};
  }
  if(tool==='lunch'){
-  const FOOD={
-   '🇭🇰 Hong Kong':['叉燒飯','燒鵝飯','雲吞麵','牛腩麵','海南雞飯','菠蘿包','蛋撻','腸粉','煲仔飯','茶餐廳常餐'],
-   '🇨🇳 China':['盖浇饭','兰州拉面','饺子','麻辣烫','黄焖鸡米饭','炒饭','包子','火锅','烧烤','酸菜鱼'],
-   '🇬🇧 United Kingdom':['Fish and chips','Sandwich','Full English breakfast','Shepherd\'s pie','Bangers and mash','Chicken tikka masala','Jacket potato','Cornish pasty','Roast dinner','Beans on toast'],
-   '🇺🇸 United States':['Burger','Pizza','Tacos','BBQ ribs','Fried chicken','Mac and cheese','Hot dog','Pancakes','Clam chowder','Buffalo wings'],
-   '🇯🇵 Japan':['ラーメン','寿司','牛丼','カレーライス','うどん','とんかつ','お好み焼き','天丼','焼肉','オムライス'],
-   '🇰🇷 Korea':['비빔밥','김치찌개','불고기','떡볶이','삼겹살','냉면','치킨','김밥','된장찌개','잡채'],
-   '🇮🇳 India':['Butter chicken','Biryani','Masala dosa','Paneer tikka','Chole bhature','Dal makhani','Samosa','Pav bhaji','Rogan josh','Idli'],
-   '🇮🇹 Italy':['Pizza','Pasta carbonara','Lasagna','Risotto','Panini','Gnocchi','Minestrone','Focaccia','Osso buco','Tiramisu'],
-   '🇲🇽 Mexico':['Tacos','Burrito','Quesadilla','Pozole','Enchiladas','Tamales','Chilaquiles','Elote','Mole','Tostadas'],
-   '🇹🇭 Thailand':['ผัดไทย','ต้มยำกุ้ง','ข้าวมันไก่','ส้มตำ','แกงเขียวหวาน','ข้าวผัด','หมูปิ้ง','ก๋วยเตี๋ยว','มัสมั่น','ข้าวซอย']};
-  box('🍽️ What do people eat near you?',`<label style="color:#a7abd0">Choose a country / region — local dishes fill the wheel:</label>
-   <select id="country" style="display:block;margin:8px 0;width:100%;padding:10px">${Object.keys(FOOD).map(c=>`<option>${c}</option>`).join('')}</select>
-   <p style="color:#a7abd0">Then spin. Edit the list anytime to add your own favourites.</p>`);
-  const apply=()=>setEntries(FOOD[$('country').value]);
-  $('country').onchange=apply; apply();
+  // Food database: [dish, meal, flags] flags: p=pork b=beef v=vegetarian g=vegan h=halal-friendly s=spicy t=trending
+  const DB={
+   '🇭🇰 Hong Kong':[['叉燒飯','lunch','p'],['燒鵝飯','lunch',''],['雲吞麵','lunch','p'],['牛腩麵','lunch','b'],['海南雞飯','lunch','h'],['菠蘿包','breakfast','v'],['蛋撻','dessert','v'],['腸粉','breakfast',''],['煲仔飯','dinner','p'],['茶餐廳常餐','breakfast','p'],['車仔麵','lunch',''],['雞蛋仔','snack','vt'],['西多士','snack','v'],['咖喱魚蛋','snack','s']],
+   '🇨🇳 China':[['盖浇饭','lunch',''],['兰州拉面','lunch','bh'],['饺子','dinner','p'],['麻辣烫','dinner','s'],['黄焖鸡米饭','lunch','h'],['炒饭','lunch',''],['包子','breakfast','p'],['火锅','dinner','s'],['烧烤','dinner','st'],['酸菜鱼','dinner','s'],['凉皮','lunch','vs'],['螺蛳粉','lunch','st'],['煎饼果子','breakfast','v'],['糖葫芦','dessert','vgt']],
+   '🇬🇧 United Kingdom':[['Fish and chips','dinner','h'],['Sandwich','lunch',''],['Full English breakfast','breakfast','p'],['Shepherd\'s pie','dinner','b'],['Bangers and mash','dinner','p'],['Chicken tikka masala','dinner','hs'],['Jacket potato','lunch','v'],['Cornish pasty','lunch','b'],['Roast dinner','dinner','b'],['Beans on toast','breakfast','vg'],['Afternoon tea','snack','v'],['Sticky toffee pudding','dessert','v']],
+   '🇺🇸 United States':[['Burger','lunch','b'],['Pizza','dinner','v'],['Tacos','dinner','b'],['BBQ ribs','dinner','p'],['Fried chicken','dinner','h'],['Mac and cheese','lunch','v'],['Hot dog','lunch','p'],['Pancakes','breakfast','v'],['Buffalo wings','snack','hs'],['Avocado toast','breakfast','vgt'],['Cheesecake','dessert','v']],
+   '🇯🇵 Japan':[['ラーメン','lunch','p'],['寿司','dinner','h'],['牛丼','lunch','b'],['カレーライス','dinner',''],['うどん','lunch','v'],['とんかつ','dinner','p'],['お好み焼き','dinner',''],['天丼','lunch','h'],['焼肉','dinner','b'],['オムライス','lunch','v'],['たこ焼き','snack','t'],['抹茶パフェ','dessert','vt']],
+   '🇰🇷 Korea':[['비빔밥','lunch','b'],['김치찌개','dinner','ps'],['불고기','dinner','b'],['떡볶이','snack','s'],['삼겹살','dinner','p'],['냉면','lunch','b'],['치킨','dinner','ht'],['김밥','lunch',''],['된장찌개','dinner','v'],['잡채','dinner','v'],['호떡','dessert','v']],
+   '🇮🇳 India':[['Butter chicken','dinner','hs'],['Biryani','dinner','hs'],['Masala dosa','breakfast','vgs'],['Paneer tikka','dinner','vs'],['Chole bhature','lunch','vgs'],['Dal makhani','dinner','v'],['Samosa','snack','vgs'],['Pav bhaji','lunch','vs'],['Idli','breakfast','vg'],['Gulab jamun','dessert','v']],
+   '🇮🇹 Italy':[['Pizza margherita','dinner','v'],['Pasta carbonara','dinner','p'],['Lasagna','dinner','b'],['Risotto','dinner','v'],['Panini','lunch',''],['Gnocchi','dinner','v'],['Minestrone','lunch','vg'],['Focaccia','snack','vg'],['Tiramisu','dessert','v'],['Gelato','dessert','vt']],
+   '🇲🇽 Mexico':[['Tacos al pastor','dinner','ps'],['Burrito','lunch','b'],['Quesadilla','lunch','v'],['Pozole','dinner','ps'],['Enchiladas','dinner','s'],['Tamales','breakfast',''],['Chilaquiles','breakfast','vs'],['Elote','snack','vs'],['Churros','dessert','v']],
+   '🇹🇭 Thailand':[['ผัดไทย','lunch',''],['ต้มยำกุ้ง','dinner','hs'],['ข้าวมันไก่','lunch','h'],['ส้มตำ','lunch','s'],['แกงเขียวหวาน','dinner','hs'],['ข้าวผัด','lunch',''],['หมูปิ้ง','snack','p'],['มัสมั่น','dinner','bs'],['ข้าวเหนียวมะม่วง','dessert','vgt']],
+   '🇲🇾 Malaysia':[['Nasi lemak','breakfast','hs'],['Char kway teow','lunch',''],['Rendang','dinner','bhs'],['Satay','dinner','h'],['Roti canai','breakfast','vh'],['Laksa','lunch','hs'],['Nasi kandar','lunch','h'],['Cendol','dessert','vgt']],
+   '🇮🇩 Indonesia':[['Nasi goreng','lunch','h'],['Rendang','dinner','bhs'],['Sate ayam','dinner','h'],['Bakso','lunch','bh'],['Gado-gado','lunch','vgh'],['Mie goreng','lunch','h'],['Ayam geprek','lunch','hst']],
+   '🇹🇷 Türkiye':[['Kebab','dinner','bh'],['Pide','lunch','bh'],['Lahmacun','lunch','bh'],['Menemen','breakfast','vh'],['İskender','dinner','bh'],['Baklava','dessert','vh'],['Simit','breakfast','vgh']],
+   '🌍 Trending / 网红美食':[['Smash burger','lunch','bt'],['Birria tacos','dinner','bst'],['Korean corn dog','snack','t'],['Tanghulu 糖葫芦','dessert','vgt'],['Dubai chocolate','dessert','vt'],['Basque cheesecake','dessert','vt'],['Mala xiang guo 麻辣香锅','dinner','st'],['Cheese wheel pasta','dinner','vt'],['Soufflé pancakes','dessert','vt'],['Boba milk tea 珍珠奶茶','snack','vt']]};
+  box('🍽️ Food Decider — filter, then spin',`
+   <label style="color:#a7abd0">Country / region</label>
+   <select id="country" style="display:block;margin:6px 0 10px;width:100%;padding:10px">${Object.keys(DB).map(c=>`<option>${c}</option>`).join('')}</select>
+   <label style="color:#a7abd0">Meal</label>
+   <div class="row" id="mealRow" style="justify-content:flex-start;margin:6px 0 10px">
+    ${['all','breakfast','lunch','dinner','snack','dessert'].map((m,i)=>`<button class="ghost mealBtn" data-m="${m}" style="${i===0?'background:#ffb020;color:#1a1e3a':''}">${m}</button>`).join('')}
+   </div>
+   <label style="color:#a7abd0">Dietary filters</label>
+   <div style="display:flex;flex-wrap:wrap;gap:12px;margin:8px 0;color:#f4f5ff">
+    <label><input type="checkbox" id="fHalal"> Halal-friendly / no pork</label>
+    <label><input type="checkbox" id="fNoBeef"> No beef</label>
+    <label><input type="checkbox" id="fVeg"> Vegetarian</label>
+    <label><input type="checkbox" id="fVegan"> Vegan</label>
+    <label><input type="checkbox" id="fNoSpicy"> Not spicy</label>
+    <label><input type="checkbox" id="fTrend"> Trending only 🔥</label>
+   </div>
+   <p id="foodCount" style="color:#a7abd0"></p>
+   <div id="foodList" style="display:flex;flex-wrap:wrap;gap:8px"></div>`);
+  let meal='all';
+  const apply=()=>{
+   let list=DB[$('country').value].filter(d=>
+     (meal==='all'||d[1]===meal)&&
+     (!$('fHalal').checked||(!d[2].includes('p')))&&
+     (!$('fNoBeef').checked||!d[2].includes('b'))&&
+     (!$('fVeg').checked||d[2].includes('v'))&&
+     (!$('fVegan').checked||d[2].includes('g'))&&
+     (!$('fNoSpicy').checked||!d[2].includes('s'))&&
+     (!$('fTrend').checked||d[2].includes('t')));
+   if(list.length<2){$('foodCount').textContent='Only '+list.length+' dish matches — loosen a filter.';}
+   else{$('foodCount').textContent=list.length+' dishes match. They are on the wheel — spin to decide.';}
+   $('foodList').innerHTML=list.map(d=>`<span style="background:#0f1226;border:1px solid #333a6e;border-radius:999px;padding:6px 12px">${d[0]}${d[2].includes('t')?' 🔥':''}</span>`).join('');
+   if(list.length>=2)setEntries(list.map(d=>d[0]));
+  };
+  $('country').onchange=apply;
+  document.querySelectorAll('.mealBtn').forEach(b=>b.onclick=()=>{meal=b.dataset.m;
+    document.querySelectorAll('.mealBtn').forEach(x=>x.style.background='');b.style.background='#ffb020';b.style.color='#1a1e3a';apply()});
+  ['fHalal','fNoBeef','fVeg','fVegan','fNoSpicy','fTrend'].forEach(id=>$(id).onchange=apply);
+  apply();
  }
- if(tool==='yesno'){
-  box('✅ Decision mode',`<div class="row" style="justify-content:flex-start">
-   <button class="ghost" id="yn2">Yes / No</button><button class="ghost" id="yn3">Yes / No / Maybe</button>
-   <button class="ghost" id="ynAsk">Ask again (clear result)</button></div>
-   <p style="color:#a7abd0">Think of your question, spin once, accept the answer.</p>`);
-  $('yn2').onclick=()=>setEntries(['Yes','No','Yes','No','Yes','No']);
-  $('yn3').onclick=()=>setEntries(['Yes','No','Maybe','Yes','No','Maybe']);
-  $('ynAsk').onclick=()=>{$('winner').textContent=''};
+ if(tool==='yesno'||tool==='coin'){
+  const faces=tool==='yesno'?['YES','NO']:['HEADS','TAILS'];
+  document.querySelector('.stage').innerHTML=`
+   <div style="perspective:900px;margin:26px auto;width:230px;height:230px">
+    <div id="coin" style="width:230px;height:230px;position:relative;transform-style:preserve-3d;transition:transform 2.6s cubic-bezier(.2,.8,.3,1)">
+     <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb020 60%,#c77f00);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#5b3a00;border:8px solid #c77f00;backface-visibility:hidden">${faces[0]}</div>
+     <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#dfe6ff,#8fa3e8 60%,#4a5aa8);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#16205c;border:8px solid #4a5aa8;backface-visibility:hidden;transform:rotateY(180deg)">${faces[1]}</div>
+    </div></div>
+   <div id="winner" style="min-height:40px;font-size:30px;font-weight:800;text-align:center"></div>
+   <button id="flip" style="background:#ffb020;color:#1a1e3a;font-weight:800;border:0;border-radius:12px;padding:14px 34px;font-size:19px;cursor:pointer">🪙 Flip the coin</button>
+   <p id="tally" style="color:#a7abd0"></p>`;
+  document.querySelector('.panel').style.display='none';
+  let rot=0;const counts={};counts[faces[0]]=0;counts[faces[1]]=0;
+  $('flip').onclick=()=>{
+   const win=Math.random()<0.5?0:1;
+   rot+=1800+ (win?180:0) + (360-(rot%360))%360;
+   // land exactly: front face when rot%360==0, back when 180
+   const base=Math.ceil(rot/360)*360; rot=base+(win?180:0);
+   $('coin').style.transform=`rotateY(${rot}deg)`;
+   $('winner').textContent='';
+   setTimeout(()=>{counts[faces[win]]++;$('winner').textContent='🎉 '+faces[win];
+     $('tally').textContent=faces[0]+': '+counts[faces[0]]+' · '+faces[1]+': '+counts[faces[1]];},2650);
+  };
+ }
+ if(tool==='dice'){
+  document.querySelector('.stage').innerHTML=`
+   <div id="diceOut" style="font-size:110px;line-height:1.2;min-height:150px">🎲</div>
+   <div id="winner" style="min-height:40px;font-size:26px;font-weight:800"></div>
+   <label style="color:#a7abd0">Dice <input id="diceN" type="number" min="1" max="6" value="2" style="width:70px;background:#12152e;color:#f4f5ff;border:1px solid #333a6e;border-radius:8px;padding:8px"></label>
+   <button id="roll" style="background:#ffb020;color:#1a1e3a;font-weight:800;border:0;border-radius:12px;padding:14px 34px;font-size:19px;cursor:pointer;margin-left:10px">🎲 Roll</button>`;
+  document.querySelector('.panel').style.display='none';
+  const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+  $('roll').onclick=()=>{const n=Math.max(1,Math.min(6,parseInt($('diceN').value)||1));
+   let ticks=0;const iv=setInterval(()=>{$('diceOut').textContent=Array.from({length:n},()=>faces[Math.floor(Math.random()*6)]).join(' ');
+     if(++ticks>10){clearInterval(iv);const rolls=Array.from({length:n},()=>1+Math.floor(Math.random()*6));
+       $('diceOut').textContent=rolls.map(r=>faces[r-1]).join(' ');
+       $('winner').textContent='Total: '+rolls.reduce((a,b)=>a+b,0)+' ('+rolls.join(' + ')+')';}},70);};
+ }
+ if(tool==='number'){
+  document.querySelector('.stage').innerHTML=`
+   <div id="numOut" style="font-size:110px;font-weight:900;color:#ffb020;min-height:150px">?</div>
+   <label style="color:#a7abd0">From <input id="numMin" type="number" value="1" style="width:90px;background:#12152e;color:#f4f5ff;border:1px solid #333a6e;border-radius:8px;padding:8px"></label>
+   <label style="color:#a7abd0"> to <input id="numMax" type="number" value="100" style="width:90px;background:#12152e;color:#f4f5ff;border:1px solid #333a6e;border-radius:8px;padding:8px"></label>
+   <button id="numGo" style="background:#ffb020;color:#1a1e3a;font-weight:800;border:0;border-radius:12px;padding:14px 30px;font-size:19px;cursor:pointer;margin-left:10px">🔢 Pick</button>`;
+  document.querySelector('.panel').style.display='none';
+  $('numGo').onclick=()=>{let a=parseInt($('numMin').value)||0,b=parseInt($('numMax').value)||0;if(b<a)[a,b]=[b,a];
+   let ticks=0;const iv=setInterval(()=>{$('numOut').textContent=a+Math.floor(Math.random()*(b-a+1));
+     if(++ticks>12){clearInterval(iv);$('numOut').textContent=a+Math.floor(Math.random()*(b-a+1));}},60);};
  }
  if(tool==='team'){
   box('👥 Make fair teams',`<label style="color:#a7abd0">Number of teams</label>

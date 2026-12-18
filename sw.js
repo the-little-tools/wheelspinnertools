@@ -1,4 +1,4 @@
-const CACHE='wheelspinner-v2';
+const CACHE='wheelspinner-v3';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
@@ -13,10 +13,15 @@ self.addEventListener('fetch',e=>{
     return;
   }
   if(e.request.mode==='navigate'){
+    // network-first per exact URL so tool pages never serve the cached homepage
     e.respondWith(caches.open(CACHE).then(async c=>{
-      const hit=await c.match('/');
-      const net=fetch(e.request).then(r=>{if(r.ok)c.put('/',r.clone());return r}).catch(()=>hit);
-      return hit||net;
+      try{
+        const r=await fetch(e.request);
+        if(r.ok)c.put(e.request,r.clone());
+        return r;
+      }catch(err){
+        return (await c.match(e.request))||(await c.match('/'));
+      }
     }));
   }
 });
