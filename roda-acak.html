@@ -38,6 +38,21 @@ label{color:var(--mut);font-size:13px;display:block;margin-bottom:6px}
 #winner{font-size:26px;font-weight:800;min-height:36px;margin:10px 0;color:var(--acc)}
 footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-size:13px}
 select{background:#2a2f57;color:var(--ink);border:0;border-radius:8px;padding:6px}
+
+body{background:#0b0e22 url('bg.jpg') center top/cover fixed no-repeat}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(11,14,34,.72),rgba(11,14,34,.94));pointer-events:none;z-index:0}
+header,main,nav,section,footer{position:relative;z-index:1}
+header h1{text-shadow:0 2px 18px rgba(255,176,32,.45);letter-spacing:.5px}
+#toolBar a{background:linear-gradient(160deg,rgba(42,47,87,.92),rgba(18,21,46,.95))!important;box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .15s,box-shadow .15s}
+#toolBar a:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.55),0 0 0 1px rgba(255,176,32,.55),inset 0 1px 0 rgba(255,255,255,.2)}
+.stage,.panel{background:linear-gradient(165deg,rgba(26,30,58,.94),rgba(13,16,38,.96));border:1px solid rgba(255,176,32,.22);border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1);padding:18px}
+#wheel{filter:drop-shadow(0 16px 34px rgba(0,0,0,.6))}
+button{transition:transform .12s,filter .12s}
+button:hover{filter:brightness(1.12)}
+button:active{transform:scale(.96)}
+#spin,#drawBtn,#flip,#roll,#numGo{background:linear-gradient(180deg,#ffd166,#ffb020 55%,#e08a00)!important;box-shadow:0 8px 24px rgba(255,176,32,.4),inset 0 1px 0 rgba(255,255,255,.65)}
+#winner{text-shadow:0 2px 16px rgba(255,176,32,.6)}
+textarea,select,input{box-shadow:inset 0 2px 8px rgba(0,0,0,.45)}
 </style>
 <script>(function(){try{var C=["af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "ceb", "co", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fil", "fr", "ga", "gl", "gu", "ha", "he", "hi", "hr", "ht", "hu", "hy", "id", "ig", "is", "it", "ja", "jv", "ka", "kk", "km", "kn", "ko", "ku", "ky", "lb", "lo", "lt", "lv", "mg", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "nb", "ne", "nl", "ny", "or", "pa", "pl", "ps", "pt", "ro", "ru", "rw", "sd", "si", "sk", "sl", "sm", "sn", "so", "sq", "sr", "st", "su", "sv", "sw", "ta", "te", "tg", "th", "tr", "uk", "ur", "uz", "vi", "xh", "yo", "zh-Hans", "zh-Hant", "zu"];var c=localStorage.getItem('ws-lang');if(!c){var p=navigator.languages||[navigator.language||'en'];for(var i=0;i<p.length;i++){var t=String(p[i]).toLowerCase();if(t.indexOf('zh')===0){c=(t.indexOf('hant')>=0||/(^|[-_])(tw|hk|mo)([-_]|$)/.test(t))?'zh-Hant':'zh-Hans';break}var b=t.split('-')[0];if(b==='no')b='nb';if(b==='tl')b='fil';if(C.indexOf(b)>=0){c=b;break}}}if(!c)c='en';var l=document.createElement('link');l.rel='preload';l.as='fetch';l.href='lang/'+c+'.json';l.crossOrigin='anonymous';document.head.appendChild(l)}catch(e){}})();</script>
 <meta name="page-title" content="1"><meta name="page-h1" content="%F0%9F%8E%A1%20Roda%20Acak"></head>
@@ -114,7 +129,7 @@ function draw(){
  ctx.fillStyle='#ffb020';ctx.font='bold 18px system-ui';ctx.textAlign='center';ctx.fillText('SPIN',cx,cy+6);
 }
 function spin(){
- const list=items();if(spinning||list.length<2)return;spinning=true;$('winner').textContent='';
+ const list=items();if(spinning||list.length<2)return;spinning=true;if(window.sfx)sfx.spin();$('winner').textContent='';
  const target=Math.floor(Math.random()*list.length),seg=2*Math.PI/list.length;
  // pointer at top (-90deg); centre of target segment must land there
  const desired=(-Math.PI/2)-(target+.5)*seg;
@@ -125,7 +140,7 @@ function spin(){
    const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
    angle=start+(end-start)*e;draw();
    if(p<1)requestAnimationFrame(frame);
-   else{spinning=false;lastWinner=list[target];$('winner').textContent='🎉 '+lastWinner;if(window.onWinner)window.onWinner(lastWinner);}
+   else{spinning=false;lastWinner=list[target];$('winner').textContent='🎉 '+lastWinner;if(window.sfx)sfx.win();if(window.onWinner)window.onWinner(lastWinner);}
  })(t0);
 }
 $('spin').onclick=spin;cv.onclick=spin;
@@ -178,6 +193,27 @@ $('lang').innerHTML=Object.keys(NAMES).map(k=>`<option value="${k}">${NAMES[k]}<
 $('lang').onchange=e=>{localStorage.setItem('ws-lang',e.target.value);applyLang(e.target.value)};
 applyLang(localStorage.getItem('ws-lang')?detectLang():'id');
 draw();
+
+// --- Sound effects (WebAudio, no files) ---
+let AC=null,soundOn=localStorage.getItem('ws-sound')!=='off';
+function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,t0,dur,type='sine',vol=.16){if(!soundOn)return;try{const c=ac(),o=c.createOscillator(),g=c.createGain();
+ o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,c.currentTime+t0);
+ g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t0+dur);o.connect(g).connect(c.destination);
+ o.start(c.currentTime+t0);o.stop(c.currentTime+t0+dur)}catch(e){}}
+const sfx={
+ tick:()=>tone(880+Math.random()*220,0,.05,'square',.05),
+ spin:()=>{for(let i=0;i<14;i++)tone(600+i*45,i*.16,.07,'triangle',.08)},
+ coin:()=>{tone(1568,0,.12,'sine',.14);tone(2093,.09,.16,'sine',.14);tone(2637,.2,.3,'sine',.12)},
+ dice:()=>{for(let i=0;i<6;i++)tone(220+Math.random()*160,i*.07,.05,'square',.09)},
+ draw:()=>{for(let i=0;i<10;i++)tone(520+i*60,i*.09,.06,'triangle',.07)},
+ win:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.24,'triangle',.15))}
+};
+(function(){const b=document.createElement('button');b.id='soundBtn';b.textContent=soundOn?'🔊':'🔇';
+ b.style.cssText='background:#2a2f57;color:#f4f5ff;border:0;border-radius:8px;padding:8px 11px;cursor:pointer';
+ b.onclick=()=>{soundOn=!soundOn;localStorage.setItem('ws-sound',soundOn?'on':'off');b.textContent=soundOn?'🔊':'🔇';if(soundOn)sfx.tick()};
+ const lang=document.getElementById('lang');if(lang&&lang.parentNode)lang.parentNode.insertBefore(b,lang);})();
+
 // --- Tools menu ---
 $('menuBtn').onclick=e=>{e.stopPropagation();const m=$('menu');m.style.display=m.style.display==='none'?'block':'none'};
 document.addEventListener('click',()=>{$('menu').style.display='none'});
@@ -206,37 +242,23 @@ document.addEventListener('click',()=>{$('menu').style.display='none'});
   window.onWinner=w=>{const pr=$('prize').value.trim();history.unshift(pr?`${w} — ${pr}`:w);$('hist').innerHTML=history.map(x=>`<li>${x}</li>`).join('')};
  }
  if(tool==='lunch'){
-  const DB={
-   '🇭🇰 Hong Kong':[['叉燒飯','lunch','p','Char siu pork rice'],['燒鵝飯','lunch','','Roast goose rice'],['雲吞麵','lunch','p','Wonton noodles'],['牛腩麵','lunch','b','Beef brisket noodles'],['海南雞飯','lunch','h','Hainanese chicken rice'],['菠蘿包','breakfast','v','Pineapple bun'],['蛋撻','dessert','v','Egg tart'],['腸粉','breakfast','','Rice noodle rolls'],['煲仔飯','dinner','p','Clay pot rice'],['茶餐廳常餐','breakfast','p','Cha chaan teng set meal'],['車仔麵','lunch','','Cart noodles'],['雞蛋仔','snack','vt','Egg waffle'],['西多士','snack','v','Hong Kong French toast'],['咖喱魚蛋','snack','s','Curry fish balls']],
-   '🇨🇳 China':[['盖浇饭','lunch','','Rice bowl with toppings'],['兰州拉面','lunch','bh','Lanzhou beef noodles'],['饺子','dinner','p','Dumplings'],['麻辣烫','dinner','s','Malatang spicy hot pot'],['黄焖鸡米饭','lunch','h','Braised chicken rice'],['炒饭','lunch','','Fried rice'],['包子','breakfast','p','Steamed buns'],['火锅','dinner','s','Hot pot'],['烧烤','dinner','st','Chinese BBQ skewers'],['酸菜鱼','dinner','s','Sour pickled fish'],['凉皮','lunch','vs','Cold skin noodles'],['螺蛳粉','lunch','st','Luosifen river snail noodles'],['煎饼果子','breakfast','v','Jianbing crepe'],['糖葫芦','dessert','vgt','Tanghulu candied fruit']],
-   '🇬🇧 United Kingdom':[['Fish and chips','dinner','h','Fish and chips'],['Sandwich','lunch','','Sandwich'],['Full English breakfast','breakfast','p','Full English breakfast'],['Shepherd\'s pie','dinner','b'],['Bangers and mash','dinner','p','Bangers and mash'],['Chicken tikka masala','dinner','hs','Chicken tikka masala'],['Jacket potato','lunch','v','Jacket potato'],['Cornish pasty','lunch','b','Cornish pasty'],['Roast dinner','dinner','b','Roast dinner'],['Beans on toast','breakfast','vg','Beans on toast'],['Afternoon tea','snack','v','Afternoon tea'],['Sticky toffee pudding','dessert','v','Sticky toffee pudding']],
-   '🇺🇸 United States':[['Burger','lunch','b','Burger'],['Pizza','dinner','v','Pizza'],['Tacos','dinner','b','Tacos'],['BBQ ribs','dinner','p','BBQ ribs'],['Fried chicken','dinner','h','Fried chicken'],['Mac and cheese','lunch','v','Mac and cheese'],['Hot dog','lunch','p','Hot dog'],['Pancakes','breakfast','v','Pancakes'],['Buffalo wings','snack','hs','Buffalo wings'],['Avocado toast','breakfast','vgt','Avocado toast'],['Cheesecake','dessert','v','Cheesecake']],
-   '🇯🇵 Japan':[['ラーメン','lunch','p','Ramen'],['寿司','dinner','h','Sushi'],['牛丼','lunch','b','Beef bowl (gyudon)'],['カレーライス','dinner','','Japanese curry rice'],['うどん','lunch','v','Udon noodles'],['とんかつ','dinner','p','Tonkatsu pork cutlet'],['お好み焼き','dinner','','Okonomiyaki'],['天丼','lunch','h','Tempura bowl'],['焼肉','dinner','b','Yakiniku BBQ'],['オムライス','lunch','v','Omurice'],['たこ焼き','snack','t','Takoyaki'],['抹茶パフェ','dessert','vt','Matcha parfait']],
-   '🇰🇷 Korea':[['비빔밥','lunch','b','Bibimbap'],['김치찌개','dinner','ps','Kimchi stew'],['불고기','dinner','b','Bulgogi'],['떡볶이','snack','s','Tteokbokki spicy rice cakes'],['삼겹살','dinner','p','Grilled pork belly'],['냉면','lunch','b','Cold noodles (naengmyeon)'],['치킨','dinner','ht','Korean fried chicken'],['김밥','lunch','','Gimbap seaweed rolls'],['된장찌개','dinner','v','Soybean paste stew'],['잡채','dinner','v','Japchae glass noodles'],['호떡','dessert','v','Hotteok sweet pancakes']],
-   '🇮🇳 India':[['Butter chicken','dinner','hs','Butter chicken'],['Biryani','dinner','hs','Biryani'],['Masala dosa','breakfast','vgs','Masala dosa'],['Paneer tikka','dinner','vs','Paneer tikka'],['Chole bhature','lunch','vgs','Chole bhature'],['Dal makhani','dinner','v','Dal makhani'],['Samosa','snack','vgs','Samosa'],['Pav bhaji','lunch','vs','Pav bhaji'],['Idli','breakfast','vg','Idli'],['Gulab jamun','dessert','v','Gulab jamun']],
-   '🇮🇹 Italy':[['Pizza margherita','dinner','v','Pizza margherita'],['Pasta carbonara','dinner','p','Pasta carbonara'],['Lasagna','dinner','b','Lasagna'],['Risotto','dinner','v','Risotto'],['Panini','lunch','','Panini'],['Gnocchi','dinner','v','Gnocchi'],['Minestrone','lunch','vg','Minestrone'],['Focaccia','snack','vg','Focaccia'],['Tiramisu','dessert','v','Tiramisu'],['Gelato','dessert','vt','Gelato']],
-   '🇲🇽 Mexico':[['Tacos al pastor','dinner','ps','Tacos al pastor'],['Burrito','lunch','b','Burrito'],['Quesadilla','lunch','v','Quesadilla'],['Pozole','dinner','ps','Pozole'],['Enchiladas','dinner','s','Enchiladas'],['Tamales','breakfast','','Tamales'],['Chilaquiles','breakfast','vs','Chilaquiles'],['Elote','snack','vs','Elote'],['Churros','dessert','v','Churros']],
-   '🇹🇭 Thailand':[['ผัดไทย','lunch','','Pad thai'],['ต้มยำกุ้ง','dinner','hs','Tom yum soup'],['ข้าวมันไก่','lunch','h','Thai chicken rice'],['ส้มตำ','lunch','s','Som tam papaya salad'],['แกงเขียวหวาน','dinner','hs','Green curry'],['ข้าวผัด','lunch','','Thai fried rice'],['หมูปิ้ง','snack','p','Grilled pork skewers'],['มัสมั่น','dinner','bs','Massaman curry'],['ข้าวเหนียวมะม่วง','dessert','vgt','Mango sticky rice']],
-   '🇲🇾 Malaysia':[['Nasi lemak','breakfast','hs','Nasi lemak'],['Char kway teow','lunch','','Char kway teow'],['Rendang','dinner','bhs','Rendang'],['Satay','dinner','h','Satay'],['Roti canai','breakfast','vh','Roti canai'],['Laksa','lunch','hs','Laksa'],['Nasi kandar','lunch','h','Nasi kandar'],['Cendol','dessert','vgt','Cendol']],
-   '🇮🇩 Indonesia':[['Nasi goreng','lunch','h','Nasi goreng'],['Rendang','dinner','bhs','Rendang'],['Sate ayam','dinner','h','Sate ayam'],['Bakso','lunch','bh','Bakso'],['Gado-gado','lunch','vgh','Gado-gado'],['Mie goreng','lunch','h','Mie goreng'],['Ayam geprek','lunch','hst','Ayam geprek']],
-   '🇹🇷 Türkiye':[['Kebab','dinner','bh','Kebab'],['Pide','lunch','bh','Pide'],['Lahmacun','lunch','bh','Lahmacun'],['Menemen','breakfast','vh','Menemen'],['İskender','dinner','bh','İskender'],['Baklava','dessert','vh','Baklava'],['Simit','breakfast','vgh','Simit']],
-   '🌍 Trending':[['Smash burger','lunch','bt','Smash burger'],['Birria tacos','dinner','bst','Birria tacos'],['Korean corn dog','snack','t','Korean corn dog'],['Tanghulu 糖葫芦','dessert','vgt','Tanghulu candied fruit'],['Dubai chocolate','dessert','vt','Dubai chocolate'],['Basque cheesecake','dessert','vt','Basque cheesecake'],['麻辣香锅','dinner','st','Mala xiang guo spicy stir-fry'],['Cheese wheel pasta','dinner','vt','Cheese wheel pasta'],['Soufflé pancakes','dessert','vt','Soufflé pancakes'],['珍珠奶茶','snack','vt','Bubble milk tea']]};
+  let DB=null;
   // Full-page food decider: choose cuisine (left) + restrictions (side) -> start draw
-  const L=({en:{title:'🍽️ What should I eat today?',steps:'1️⃣ Pick cuisines (multi-select) &nbsp; 2️⃣ Pick meals & dietary needs &nbsp; 3️⃣ Hit draw',meal:'Meal',meals:['All','Breakfast','Lunch','Dinner','Snack','Dessert'],rest:'🚫 Dietary restrictions',restItems:['Halal (no pork)','No pork','No beef','Vegetarian','Vegan','Not spicy','Trending only 🔥'],ready:'Ready — hit draw.',none:'No dish matches. Loosen a restriction.',note:'Dishes are filtered instantly; the draw only picks from matches.',q:'🤔 What to eat?',draw:'🎲 Draw a dish',again:'Not feeling it — draw again',trend:'Trending 🔥'},
-'zh-Hant':{title:'🍽️ 今日食咩好？',steps:'1️⃣ 揀菜系（可多選） &nbsp; 2️⃣ 揀餐次同忌口 &nbsp; 3️⃣ 㩒開始抽',meal:'餐次',meals:['全部','早餐','午餐','晚餐','小食','甜品'],rest:'🚫 忌口／飲食限制',restItems:['清真 Halal（唔食豬肉）','唔食豬肉','唔食牛肉','食素','純素','唔食辣','只抽網紅美食 🔥'],ready:'準備好，㩒開始抽取。',none:'冇符合嘅菜式，放寬少少忌口啦。',note:'勾選後即時過濾，只會抽中符合嘅菜。',q:'🤔 食咩好？',draw:'🎲 開始抽取',again:'唔啱心水，再抽過',trend:'網紅美食 🔥'},
-'zh-Hans':{title:'🍽️ 今天吃什么？',steps:'1️⃣ 选菜系（可多选） &nbsp; 2️⃣ 选餐次和忌口 &nbsp; 3️⃣ 按开始抽取',meal:'餐次',meals:['全部','早餐','午餐','晚餐','小吃','甜品'],rest:'🚫 忌口／饮食限制',restItems:['清真 Halal（无猪肉）','不吃猪肉','不吃牛肉','素食','纯素','不吃辣','只抽网红美食 🔥'],ready:'已准备好，按开始抽取。',none:'没有符合的菜式，请放宽忌口。',note:'勾选后即时过滤，只从符合的菜式中抽。',q:'🤔 吃什么好？',draw:'🎲 开始抽取',again:'不满意，再抽一次',trend:'网红美食 🔥'}})[curLang]||null;
-  const T2=L||({en:1}&&{title:'🍽️ What should I eat today?',steps:'1️⃣ Pick cuisines (multi-select) &nbsp; 2️⃣ Pick meals & dietary needs &nbsp; 3️⃣ Hit draw',meal:'Meal',meals:['All','Breakfast','Lunch','Dinner','Snack','Dessert'],rest:'🚫 Dietary restrictions',restItems:['Halal (no pork)','No pork','No beef','Vegetarian','Vegan','Not spicy','Trending only 🔥'],ready:'Ready — hit draw.',none:'No dish matches. Loosen a restriction.',note:'Dishes are filtered instantly; the draw only picks from matches.',q:'🤔 What to eat?',draw:'🎲 Draw a dish',again:'Not feeling it — draw again',trend:'Trending 🔥'});
+  const L=({en:{title:'🍽️ What should I eat today?',steps:'1️⃣ Pick cuisines (multi-select) &nbsp; 2️⃣ Pick meals & dietary needs &nbsp; 3️⃣ Hit draw',meal:'Meal',meals:['All','Breakfast','Lunch','Dinner','Snack','Dessert','Drinks'],rest:'🚫 Dietary restrictions',restItems:['Halal (no pork)','No pork','No beef','Vegetarian','Vegan','Not spicy','Trending only 🔥'],ready:'Ready — hit draw.',none:'No dish matches. Loosen a restriction.',note:'Dishes are filtered instantly; the draw only picks from matches.',q:'🤔 What to eat?',draw:'🎲 Draw a dish',again:'Not feeling it — draw again',trend:'Trending 🔥'},
+'zh-Hant':{title:'🍽️ 今日食咩好？',steps:'1️⃣ 揀菜系（可多選） &nbsp; 2️⃣ 揀餐次同忌口 &nbsp; 3️⃣ 㩒開始抽',meal:'餐次',meals:['全部','早餐','午餐','晚餐','小食','甜品','飲品'],rest:'🚫 忌口／飲食限制',restItems:['清真 Halal（唔食豬肉）','唔食豬肉','唔食牛肉','食素','純素','唔食辣','只抽網紅美食 🔥'],ready:'準備好，㩒開始抽取。',none:'冇符合嘅菜式，放寬少少忌口啦。',note:'勾選後即時過濾，只會抽中符合嘅菜。',q:'🤔 食咩好？',draw:'🎲 開始抽取',again:'唔啱心水，再抽過',trend:'網紅美食 🔥'},
+'zh-Hans':{title:'🍽️ 今天吃什么？',steps:'1️⃣ 选菜系（可多选） &nbsp; 2️⃣ 选餐次和忌口 &nbsp; 3️⃣ 按开始抽取',meal:'餐次',meals:['全部','早餐','午餐','晚餐','小吃','甜品','饮料'],rest:'🚫 忌口／饮食限制',restItems:['清真 Halal（无猪肉）','不吃猪肉','不吃牛肉','素食','纯素','不吃辣','只抽网红美食 🔥'],ready:'已准备好，按开始抽取。',none:'没有符合的菜式，请放宽忌口。',note:'勾选后即时过滤，只从符合的菜式中抽。',q:'🤔 吃什么好？',draw:'🎲 开始抽取',again:'不满意，再抽一次',trend:'网红美食 🔥'}})[curLang]||null;
+  const T2=L||({en:1}&&{title:'🍽️ What should I eat today?',steps:'1️⃣ Pick cuisines (multi-select) &nbsp; 2️⃣ Pick meals & dietary needs &nbsp; 3️⃣ Hit draw',meal:'Meal',meals:['All','Breakfast','Lunch','Dinner','Snack','Dessert','Drinks'],rest:'🚫 Dietary restrictions',restItems:['Halal (no pork)','No pork','No beef','Vegetarian','Vegan','Not spicy','Trending only 🔥'],ready:'Ready — hit draw.',none:'No dish matches. Loosen a restriction.',note:'Dishes are filtered instantly; the draw only picks from matches.',q:'🤔 What to eat?',draw:'🎲 Draw a dish',again:'Not feeling it — draw again',trend:'Trending 🔥'});
   document.querySelector('main').innerHTML=`
   <section style="grid-column:1/-1;display:grid;grid-template-columns:1fr 280px;gap:18px" id="foodGrid">
    <div style="background:#12152e;border:1px solid #333a6e;border-radius:16px;padding:18px">
     <h2 style="margin:0 0 4px">${T2.title}</h2>
     <p style="color:#a7abd0;margin:0 0 14px">${T2.steps}</p>
     <div id="cuisineGrid" style="display:flex;flex-wrap:wrap;gap:9px">
-     ${Object.keys(DB).map((c,i)=>`<button class="cuisineBtn" data-c="${c}" style="background:${i===0?'#ffb020':'#1a1e3a'};color:${i===0?'#1a1e3a':'#f4f5ff'};border:1px solid #333a6e;border-radius:999px;padding:10px 16px;font-size:15px;cursor:pointer">${c}</button>`).join('')}
+     ${(DB?Object.keys(DB):['🇭🇰 Hong Kong']).map((c,i)=>`<button class="cuisineBtn" data-c="${c}" style="background:${i===0?'#ffb020':'#1a1e3a'};color:${i===0?'#1a1e3a':'#f4f5ff'};border:1px solid #333a6e;border-radius:999px;padding:10px 16px;font-size:15px;cursor:pointer">${c}</button>`).join('')}
     </div>
     <h3 style="margin:18px 0 8px">${T2.meal}</h3>
     <div style="display:flex;flex-wrap:wrap;gap:9px">
-     ${['all','breakfast','lunch','dinner','snack','dessert'].map((m,i)=>{const label=T2.meals[i];return`<button class="mealBtn2" data-m="${m}" style="background:${i===0?'#ffb020':'#1a1e3a'};color:${i===0?'#1a1e3a':'#f4f5ff'};border:1px solid #333a6e;border-radius:999px;padding:9px 15px;cursor:pointer">${label}</button>`}).join('')}
+     ${['all','breakfast','lunch','dinner','snack','dessert','drink'].map((m,i)=>{const label=T2.meals[i];return`<button class="mealBtn2" data-m="${m}" style="background:${i===0?'#ffb020':'#1a1e3a'};color:${i===0?'#1a1e3a':'#f4f5ff'};border:1px solid #333a6e;border-radius:999px;padding:9px 15px;cursor:pointer">${label}</button>`}).join('')}
     </div>
     <div id="drawBox" style="margin-top:22px;background:#0f1226;border:2px dashed #333a6e;border-radius:16px;padding:26px;text-align:center">
      <div id="drawDish" style="font-size:40px;font-weight:900;min-height:56px">${T2.q}</div>
@@ -255,8 +277,8 @@ document.addEventListener('click',()=>{$('menu').style.display='none'});
   <style>@media(max-width:760px){#foodGrid{grid-template-columns:1fr!important}}</style>`;
   const disp=d=>(curLang.startsWith('zh')||!d[3])?d[0]:d[3];
   let cuisines=new Set([Object.keys(DB)[0]]),meals=new Set(['all']),drawing=false;
-  const filtered=()=>[...cuisines].flatMap(c=>DB[c].map(d=>[...d,c])).filter(d=>
-    (meals.has('all')||meals.has(d[1]))&&
+  const filtered=()=>!DB?[]:[...cuisines].flatMap(c=>DB[c].map(d=>[...d,c])).filter(d=>
+    ((meals.has('all')&&d[1]!=='drink')||meals.has(d[1]))&&
     (!($('fHalal').checked||$('fNoPork').checked)||!d[2].includes('p'))&&
     (!$('fNoBeef').checked||!d[2].includes('b'))&&
     (!$('fVeg').checked||d[2].includes('v'))&&
@@ -274,7 +296,7 @@ document.addEventListener('click',()=>{$('menu').style.display='none'});
     else{meals.delete('all');if(meals.has(b.dataset.m)){if(meals.size>1)meals.delete(b.dataset.m)}else meals.add(b.dataset.m)}
     document.querySelectorAll('.mealBtn2').forEach(x=>paint(x,meals.has(x.dataset.m)));render()});
   ['fHalal','fNoPork','fNoBeef','fVeg','fVegan','fNoSpicy','fTrend'].forEach(id=>$(id).onchange=render);
-  const draw=()=>{const list=filtered();if(drawing||!list.length)return;drawing=true;
+  const draw=()=>{const list=filtered();if(drawing||!list.length)return;drawing=true;sfx.draw();
     $('drawBtn').disabled=true;$('drawAgain').style.display='none';$('drawMeta').textContent='';
     let ticks=0;const total=22;
     const iv=setInterval(()=>{const d=list[Math.floor(Math.random()*list.length)];
@@ -282,31 +304,39 @@ document.addEventListener('click',()=>{$('menu').style.display='none'});
       if(++ticks>=total){clearInterval(iv);const win=list[Math.floor(Math.random()*list.length)];
         $('drawDish').textContent='🎉 '+disp(win);
         $('drawMeta').textContent=win[4]+' · '+win[1]+(win[2].includes('t')?' · '+T2.trend:'');
-        $('drawBtn').disabled=false;$('drawAgain').style.display='';drawing=false;}},85);};
+        $('drawBtn').disabled=false;$('drawAgain').style.display='';drawing=false;sfx.win();}},85);};
   $('drawBtn').onclick=draw;$('drawAgain').onclick=draw;
   render();
+  const INDEX={'🇭🇰 Hong Kong':'hong-kong','🇨🇳 China':'china','🇹🇼 Taiwan':'taiwan','🇯🇵 Japan':'japan','🇰🇷 Korea':'korea','🇹🇭 Thailand':'thailand','🇻🇳 Vietnam':'vietnam','🇲🇾 Malaysia':'malaysia','🇮🇩 Indonesia':'indonesia','🇵🇭 Philippines':'philippines','🇸🇬 Singapore':'singapore','🇮🇳 India':'india','🇬🇧 United Kingdom':'united-kingdom','🇫🇷 France':'france','🇮🇹 Italy':'italy','🇪🇸 Spain':'spain','🇩🇪 Germany':'germany','🇬🇷 Greece':'greece','🇹🇷 Türkiye':'t-rkiye','🇱🇧 Lebanon':'lebanon','🇪🇹 Ethiopia':'ethiopia','🇺🇸 United States':'united-states','🇲🇽 Mexico':'mexico','🇧🇷 Brazil':'brazil','🇵🇪 Peru':'peru','🌍 Trending':'trending'};
+  DB={};
+  const loadCountry=c=>DB[c]?Promise.resolve():fetch('food/'+INDEX[c]+'.json').then(r=>r.json()).then(d=>{DB[c]=d;render()}).catch(()=>{});
+  $('cuisineGrid').innerHTML=Object.keys(INDEX).map(c=>`<button class="cuisineBtn" data-c="${c}" style="background:${cuisines.has(c)?'#ffb020':'#1a1e3a'};color:${cuisines.has(c)?'#1a1e3a':'#f4f5ff'};border:1px solid #333a6e;border-radius:999px;padding:10px 16px;font-size:15px;cursor:pointer">${c}</button>`).join('');
+  document.querySelectorAll('.cuisineBtn').forEach(b=>b.onclick=()=>{
+    if(cuisines.has(b.dataset.c)){if(cuisines.size>1)cuisines.delete(b.dataset.c)}else{cuisines.add(b.dataset.c);loadCountry(b.dataset.c)}
+    document.querySelectorAll('.cuisineBtn').forEach(x=>paint(x,cuisines.has(x.dataset.c)));render()});
+  cuisines.forEach(loadCountry);
  }
  if(tool==='yesno'||tool==='coin'){
   const faces=tool==='yesno'?['YES','NO']:['HEADS','TAILS'];
   document.querySelector('.stage').innerHTML=`
    <div style="perspective:900px;margin:26px auto;width:230px;height:230px">
     <div id="coin" style="width:230px;height:230px;position:relative;transform-style:preserve-3d;transition:transform 2.6s cubic-bezier(.2,.8,.3,1)">
-     <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb020 60%,#c77f00);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#5b3a00;border:8px solid #c77f00;backface-visibility:hidden">${faces[0]}</div>
-     <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#dfe6ff,#8fa3e8 60%,#4a5aa8);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#16205c;border:8px solid #4a5aa8;backface-visibility:hidden;transform:rotateY(180deg)">${faces[1]}</div>
+     <div style="position:absolute;inset:0;border-radius:50%;background:url('coin-yes.jpg') center/cover;display:flex;align-items:center;justify-content:center;font-size:${tool==='yesno'?0:34}px;font-weight:900;color:#5b3a00;text-shadow:0 1px 0 rgba(255,255,255,.7);border:6px solid #c77f00;box-shadow:0 22px 44px rgba(0,0,0,.65),inset 0 0 0 4px rgba(255,255,255,.25);backface-visibility:hidden">${faces[0]}</div>
+     <div style="position:absolute;inset:0;border-radius:50%;background:url('coin-no.jpg') center/cover;display:flex;align-items:center;justify-content:center;font-size:${tool==='yesno'?0:34}px;font-weight:900;color:#16205c;text-shadow:0 1px 0 rgba(255,255,255,.7);border:6px solid #4a5aa8;box-shadow:0 22px 44px rgba(0,0,0,.65),inset 0 0 0 4px rgba(255,255,255,.25);backface-visibility:hidden;transform:rotateY(180deg)">${faces[1]}</div>
     </div></div>
    <div id="winner" style="min-height:40px;font-size:30px;font-weight:800;text-align:center"></div>
    <button id="flip" style="background:#ffb020;color:#1a1e3a;font-weight:800;border:0;border-radius:12px;padding:14px 34px;font-size:19px;cursor:pointer">🪙 Flip the coin</button>
    <p id="tally" style="color:#a7abd0"></p>`;
   document.querySelector('.panel').style.display='none';
   let rot=0;const counts={};counts[faces[0]]=0;counts[faces[1]]=0;
-  $('flip').onclick=()=>{
+  $('flip').onclick=()=>{sfx.coin();
    const win=Math.random()<0.5?0:1;
    rot+=1800+ (win?180:0) + (360-(rot%360))%360;
    // land exactly: front face when rot%360==0, back when 180
    const base=Math.ceil(rot/360)*360; rot=base+(win?180:0);
    $('coin').style.transform=`rotateY(${rot}deg)`;
    $('winner').textContent='';
-   setTimeout(()=>{counts[faces[win]]++;$('winner').textContent='🎉 '+faces[win];
+   setTimeout(()=>{sfx.win();counts[faces[win]]++;$('winner').textContent='🎉 '+faces[win];
      $('tally').textContent=faces[0]+': '+counts[faces[0]]+' · '+faces[1]+': '+counts[faces[1]];},2650);
   };
  }
@@ -318,7 +348,7 @@ document.addEventListener('click',()=>{$('menu').style.display='none'});
    <button id="roll" style="background:#ffb020;color:#1a1e3a;font-weight:800;border:0;border-radius:12px;padding:14px 34px;font-size:19px;cursor:pointer;margin-left:10px">🎲 Roll</button>`;
   document.querySelector('.panel').style.display='none';
   const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
-  $('roll').onclick=()=>{const n=Math.max(1,Math.min(6,parseInt($('diceN').value)||1));
+  $('roll').onclick=()=>{sfx.dice();const n=Math.max(1,Math.min(6,parseInt($('diceN').value)||1));
    let ticks=0;const iv=setInterval(()=>{$('diceOut').textContent=Array.from({length:n},()=>faces[Math.floor(Math.random()*6)]).join(' ');
      if(++ticks>10){clearInterval(iv);const rolls=Array.from({length:n},()=>1+Math.floor(Math.random()*6));
        $('diceOut').textContent=rolls.map(r=>faces[r-1]).join(' ');
@@ -331,7 +361,7 @@ document.addEventListener('click',()=>{$('menu').style.display='none'});
    <label style="color:#a7abd0"> to <input id="numMax" type="number" value="100" style="width:90px;background:#12152e;color:#f4f5ff;border:1px solid #333a6e;border-radius:8px;padding:8px"></label>
    <button id="numGo" style="background:#ffb020;color:#1a1e3a;font-weight:800;border:0;border-radius:12px;padding:14px 30px;font-size:19px;cursor:pointer;margin-left:10px">🔢 Pick</button>`;
   document.querySelector('.panel').style.display='none';
-  $('numGo').onclick=()=>{let a=parseInt($('numMin').value)||0,b=parseInt($('numMax').value)||0;if(b<a)[a,b]=[b,a];
+  $('numGo').onclick=()=>{sfx.draw();let a=parseInt($('numMin').value)||0,b=parseInt($('numMax').value)||0;if(b<a)[a,b]=[b,a];
    let ticks=0;const iv=setInterval(()=>{$('numOut').textContent=a+Math.floor(Math.random()*(b-a+1));
      if(++ticks>12){clearInterval(iv);$('numOut').textContent=a+Math.floor(Math.random()*(b-a+1));}},60);};
  }
