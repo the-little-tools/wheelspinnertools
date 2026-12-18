@@ -206,7 +206,6 @@ document.addEventListener('click',()=>{$('menu').style.display='none'});
   window.onWinner=w=>{const pr=$('prize').value.trim();history.unshift(pr?`${w} — ${pr}`:w);$('hist').innerHTML=history.map(x=>`<li>${x}</li>`).join('')};
  }
  if(tool==='lunch'){
-  // Food database: [dish, meal, flags] flags: p=pork b=beef v=vegetarian g=vegan h=halal-friendly s=spicy t=trending
   const DB={
    '🇭🇰 Hong Kong':[['叉燒飯','lunch','p'],['燒鵝飯','lunch',''],['雲吞麵','lunch','p'],['牛腩麵','lunch','b'],['海南雞飯','lunch','h'],['菠蘿包','breakfast','v'],['蛋撻','dessert','v'],['腸粉','breakfast',''],['煲仔飯','dinner','p'],['茶餐廳常餐','breakfast','p'],['車仔麵','lunch',''],['雞蛋仔','snack','vt'],['西多士','snack','v'],['咖喱魚蛋','snack','s']],
    '🇨🇳 China':[['盖浇饭','lunch',''],['兰州拉面','lunch','bh'],['饺子','dinner','p'],['麻辣烫','dinner','s'],['黄焖鸡米饭','lunch','h'],['炒饭','lunch',''],['包子','breakfast','p'],['火锅','dinner','s'],['烧烤','dinner','st'],['酸菜鱼','dinner','s'],['凉皮','lunch','vs'],['螺蛳粉','lunch','st'],['煎饼果子','breakfast','v'],['糖葫芦','dessert','vgt']],
@@ -221,45 +220,64 @@ document.addEventListener('click',()=>{$('menu').style.display='none'});
    '🇲🇾 Malaysia':[['Nasi lemak','breakfast','hs'],['Char kway teow','lunch',''],['Rendang','dinner','bhs'],['Satay','dinner','h'],['Roti canai','breakfast','vh'],['Laksa','lunch','hs'],['Nasi kandar','lunch','h'],['Cendol','dessert','vgt']],
    '🇮🇩 Indonesia':[['Nasi goreng','lunch','h'],['Rendang','dinner','bhs'],['Sate ayam','dinner','h'],['Bakso','lunch','bh'],['Gado-gado','lunch','vgh'],['Mie goreng','lunch','h'],['Ayam geprek','lunch','hst']],
    '🇹🇷 Türkiye':[['Kebab','dinner','bh'],['Pide','lunch','bh'],['Lahmacun','lunch','bh'],['Menemen','breakfast','vh'],['İskender','dinner','bh'],['Baklava','dessert','vh'],['Simit','breakfast','vgh']],
-   '🌍 Trending / 网红美食':[['Smash burger','lunch','bt'],['Birria tacos','dinner','bst'],['Korean corn dog','snack','t'],['Tanghulu 糖葫芦','dessert','vgt'],['Dubai chocolate','dessert','vt'],['Basque cheesecake','dessert','vt'],['Mala xiang guo 麻辣香锅','dinner','st'],['Cheese wheel pasta','dinner','vt'],['Soufflé pancakes','dessert','vt'],['Boba milk tea 珍珠奶茶','snack','vt']]};
-  box('🍽️ Food Decider — filter, then spin',`
-   <label style="color:#a7abd0">Country / region</label>
-   <select id="country" style="display:block;margin:6px 0 10px;width:100%;padding:10px">${Object.keys(DB).map(c=>`<option>${c}</option>`).join('')}</select>
-   <label style="color:#a7abd0">Meal</label>
-   <div class="row" id="mealRow" style="justify-content:flex-start;margin:6px 0 10px">
-    ${['all','breakfast','lunch','dinner','snack','dessert'].map((m,i)=>`<button class="ghost mealBtn" data-m="${m}" style="${i===0?'background:#ffb020;color:#1a1e3a':''}">${m}</button>`).join('')}
+   '🌍 Trending 网红':[['Smash burger','lunch','bt'],['Birria tacos','dinner','bst'],['Korean corn dog','snack','t'],['Tanghulu 糖葫芦','dessert','vgt'],['Dubai chocolate','dessert','vt'],['Basque cheesecake','dessert','vt'],['麻辣香锅','dinner','st'],['Cheese wheel pasta','dinner','vt'],['Soufflé pancakes','dessert','vt'],['珍珠奶茶','snack','vt']]};
+  // Full-page food decider: choose cuisine (left) + restrictions (side) -> start draw
+  document.querySelector('main').innerHTML=`
+  <section style="grid-column:1/-1;display:grid;grid-template-columns:1fr 280px;gap:18px" id="foodGrid">
+   <div style="background:#12152e;border:1px solid #333a6e;border-radius:16px;padding:18px">
+    <h2 style="margin:0 0 4px">🍽️ 今天吃什么？</h2>
+    <p style="color:#a7abd0;margin:0 0 14px">1️⃣ 选菜系 &nbsp; 2️⃣ 选忌口 &nbsp; 3️⃣ 按开始抽取</p>
+    <div id="cuisineGrid" style="display:flex;flex-wrap:wrap;gap:9px">
+     ${Object.keys(DB).map((c,i)=>`<button class="cuisineBtn" data-c="${c}" style="background:${i===0?'#ffb020':'#1a1e3a'};color:${i===0?'#1a1e3a':'#f4f5ff'};border:1px solid #333a6e;border-radius:999px;padding:10px 16px;font-size:15px;cursor:pointer">${c}</button>`).join('')}
+    </div>
+    <h3 style="margin:18px 0 8px">餐次</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:9px">
+     ${[['all','全部'],['breakfast','早餐'],['lunch','午餐'],['dinner','晚餐'],['snack','小吃'],['dessert','甜品']].map(([m,label],i)=>`<button class="mealBtn2" data-m="${m}" style="background:${i===0?'#ffb020':'#1a1e3a'};color:${i===0?'#1a1e3a':'#f4f5ff'};border:1px solid #333a6e;border-radius:999px;padding:9px 15px;cursor:pointer">${label}</button>`).join('')}
+    </div>
+    <div id="drawBox" style="margin-top:22px;background:#0f1226;border:2px dashed #333a6e;border-radius:16px;padding:26px;text-align:center">
+     <div id="drawDish" style="font-size:40px;font-weight:900;min-height:56px">🤔 吃什么好？</div>
+     <div id="drawMeta" style="color:#a7abd0;min-height:22px;margin:6px 0 14px"></div>
+     <button id="drawBtn" style="background:#ffb020;color:#1a1e3a;font-weight:900;border:0;border-radius:14px;padding:16px 44px;font-size:21px;cursor:pointer">🎲 开始抽取</button>
+     <div style="margin-top:12px"><button id="drawAgain" class="ghost" style="display:none">不满意，再抽一次</button></div>
+    </div>
+    <p id="foodCount" style="color:#a7abd0"></p>
    </div>
-   <label style="color:#a7abd0">Dietary filters</label>
-   <div style="display:flex;flex-wrap:wrap;gap:12px;margin:8px 0;color:#f4f5ff">
-    <label><input type="checkbox" id="fHalal"> Halal-friendly / no pork</label>
-    <label><input type="checkbox" id="fNoBeef"> No beef</label>
-    <label><input type="checkbox" id="fVeg"> Vegetarian</label>
-    <label><input type="checkbox" id="fVegan"> Vegan</label>
-    <label><input type="checkbox" id="fNoSpicy"> Not spicy</label>
-    <label><input type="checkbox" id="fTrend"> Trending only 🔥</label>
-   </div>
-   <p id="foodCount" style="color:#a7abd0"></p>
-   <div id="foodList" style="display:flex;flex-wrap:wrap;gap:8px"></div>`);
-  let meal='all';
-  const apply=()=>{
-   let list=DB[$('country').value].filter(d=>
-     (meal==='all'||d[1]===meal)&&
-     (!$('fHalal').checked||(!d[2].includes('p')))&&
-     (!$('fNoBeef').checked||!d[2].includes('b'))&&
-     (!$('fVeg').checked||d[2].includes('v'))&&
-     (!$('fVegan').checked||d[2].includes('g'))&&
-     (!$('fNoSpicy').checked||!d[2].includes('s'))&&
-     (!$('fTrend').checked||d[2].includes('t')));
-   if(list.length<2){$('foodCount').textContent='Only '+list.length+' dish matches — loosen a filter.';}
-   else{$('foodCount').textContent=list.length+' dishes match. They are on the wheel — spin to decide.';}
-   $('foodList').innerHTML=list.map(d=>`<span style="background:#0f1226;border:1px solid #333a6e;border-radius:999px;padding:6px 12px">${d[0]}${d[2].includes('t')?' 🔥':''}</span>`).join('');
-   if(list.length>=2)setEntries(list.map(d=>d[0]));
-  };
-  $('country').onchange=apply;
-  document.querySelectorAll('.mealBtn').forEach(b=>b.onclick=()=>{meal=b.dataset.m;
-    document.querySelectorAll('.mealBtn').forEach(x=>x.style.background='');b.style.background='#ffb020';b.style.color='#1a1e3a';apply()});
-  ['fHalal','fNoBeef','fVeg','fVegan','fNoSpicy','fTrend'].forEach(id=>$(id).onchange=apply);
-  apply();
+   <aside style="background:#12152e;border:1px solid #333a6e;border-radius:16px;padding:18px;height:fit-content">
+    <h3 style="margin:0 0 12px">🚫 忌口 / 饮食限制</h3>
+    ${[['fHalal','清真 Halal（无猪肉）'],['fNoPork','不吃猪肉'],['fNoBeef','不吃牛肉'],['fVeg','素食 Vegetarian'],['fVegan','纯素 Vegan'],['fNoSpicy','不吃辣'],['fTrend','只抽网红美食 🔥']].map(([id,label])=>`<label style="display:flex;gap:10px;align-items:center;padding:11px 10px;background:#0f1226;border:1px solid #333a6e;border-radius:10px;margin:8px 0;cursor:pointer"><input type="checkbox" id="${id}" style="width:19px;height:19px"> ${label}</label>`).join('')}
+    <p style="color:#a7abd0;font-size:13px">勾选后菜式即时过滤，抽取只从符合的菜式中选。</p>
+   </aside>
+  </section>
+  <style>@media(max-width:760px){#foodGrid{grid-template-columns:1fr!important}}</style>`;
+  let cuisine=Object.keys(DB)[0],meal='all',drawing=false;
+  const filtered=()=>DB[cuisine].filter(d=>
+    (meal==='all'||d[1]===meal)&&
+    (!($('fHalal').checked||$('fNoPork').checked)||!d[2].includes('p'))&&
+    (!$('fNoBeef').checked||!d[2].includes('b'))&&
+    (!$('fVeg').checked||d[2].includes('v'))&&
+    (!$('fVegan').checked||d[2].includes('g'))&&
+    (!$('fNoSpicy').checked||!d[2].includes('s'))&&
+    (!$('fTrend').checked||d[2].includes('t')));
+  const render=()=>{const list=filtered();
+    $('foodCount').textContent=list.length?'已按您的选择准备好，按开始抽取。':'没有符合的菜式，请放宽忌口。';};
+  document.querySelectorAll('.cuisineBtn').forEach(b=>b.onclick=()=>{cuisine=b.dataset.c;
+    document.querySelectorAll('.cuisineBtn').forEach(x=>{x.style.background='#1a1e3a';x.style.color='#f4f5ff'});
+    b.style.background='#ffb020';b.style.color='#1a1e3a';render()});
+  document.querySelectorAll('.mealBtn2').forEach(b=>b.onclick=()=>{meal=b.dataset.m;
+    document.querySelectorAll('.mealBtn2').forEach(x=>{x.style.background='#1a1e3a';x.style.color='#f4f5ff'});
+    b.style.background='#ffb020';b.style.color='#1a1e3a';render()});
+  ['fHalal','fNoPork','fNoBeef','fVeg','fVegan','fNoSpicy','fTrend'].forEach(id=>$(id).onchange=render);
+  const draw=()=>{const list=filtered();if(drawing||!list.length)return;drawing=true;
+    $('drawBtn').disabled=true;$('drawAgain').style.display='none';$('drawMeta').textContent='';
+    let ticks=0;const total=22;
+    const iv=setInterval(()=>{const d=list[Math.floor(Math.random()*list.length)];
+      $('drawDish').textContent=d[0];
+      if(++ticks>=total){clearInterval(iv);const win=list[Math.floor(Math.random()*list.length)];
+        $('drawDish').textContent='🎉 '+win[0];
+        $('drawMeta').textContent=cuisine+' · '+win[1]+(win[2].includes('t')?' · 网红美食 🔥':'');
+        $('drawBtn').disabled=false;$('drawAgain').style.display='';drawing=false;}},85);};
+  $('drawBtn').onclick=draw;$('drawAgain').onclick=draw;
+  render();
  }
  if(tool==='yesno'||tool==='coin'){
   const faces=tool==='yesno'?['YES','NO']:['HEADS','TAILS'];
