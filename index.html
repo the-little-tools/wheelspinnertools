@@ -225,7 +225,7 @@ document.addEventListener('click',()=>{$('menu').style.display='none'});
   <section style="grid-column:1/-1;display:grid;grid-template-columns:1fr 280px;gap:18px" id="foodGrid">
    <div style="background:#12152e;border:1px solid #333a6e;border-radius:16px;padding:18px">
     <h2 style="margin:0 0 4px">🍽️ 今天吃什么？</h2>
-    <p style="color:#a7abd0;margin:0 0 14px">1️⃣ 选菜系 &nbsp; 2️⃣ 选忌口 &nbsp; 3️⃣ 按开始抽取</p>
+    <p style="color:#a7abd0;margin:0 0 14px">1️⃣ 选菜系（可多选） &nbsp; 2️⃣ 选餐次（可多选）与忌口 &nbsp; 3️⃣ 按开始抽取</p>
     <div id="cuisineGrid" style="display:flex;flex-wrap:wrap;gap:9px">
      ${Object.keys(DB).map((c,i)=>`<button class="cuisineBtn" data-c="${c}" style="background:${i===0?'#ffb020':'#1a1e3a'};color:${i===0?'#1a1e3a':'#f4f5ff'};border:1px solid #333a6e;border-radius:999px;padding:10px 16px;font-size:15px;cursor:pointer">${c}</button>`).join('')}
     </div>
@@ -248,9 +248,9 @@ document.addEventListener('click',()=>{$('menu').style.display='none'});
    </aside>
   </section>
   <style>@media(max-width:760px){#foodGrid{grid-template-columns:1fr!important}}</style>`;
-  let cuisine=Object.keys(DB)[0],meal='all',drawing=false;
-  const filtered=()=>DB[cuisine].filter(d=>
-    (meal==='all'||d[1]===meal)&&
+  let cuisines=new Set([Object.keys(DB)[0]]),meals=new Set(['all']),drawing=false;
+  const filtered=()=>[...cuisines].flatMap(c=>DB[c].map(d=>[...d,c])).filter(d=>
+    (meals.has('all')||meals.has(d[1]))&&
     (!($('fHalal').checked||$('fNoPork').checked)||!d[2].includes('p'))&&
     (!$('fNoBeef').checked||!d[2].includes('b'))&&
     (!$('fVeg').checked||d[2].includes('v'))&&
@@ -259,12 +259,14 @@ document.addEventListener('click',()=>{$('menu').style.display='none'});
     (!$('fTrend').checked||d[2].includes('t')));
   const render=()=>{const list=filtered();
     $('foodCount').textContent=list.length?'已按您的选择准备好，按开始抽取。':'没有符合的菜式，请放宽忌口。';};
-  document.querySelectorAll('.cuisineBtn').forEach(b=>b.onclick=()=>{cuisine=b.dataset.c;
-    document.querySelectorAll('.cuisineBtn').forEach(x=>{x.style.background='#1a1e3a';x.style.color='#f4f5ff'});
-    b.style.background='#ffb020';b.style.color='#1a1e3a';render()});
-  document.querySelectorAll('.mealBtn2').forEach(b=>b.onclick=()=>{meal=b.dataset.m;
-    document.querySelectorAll('.mealBtn2').forEach(x=>{x.style.background='#1a1e3a';x.style.color='#f4f5ff'});
-    b.style.background='#ffb020';b.style.color='#1a1e3a';render()});
+  const paint=(b,on)=>{b.style.background=on?'#ffb020':'#1a1e3a';b.style.color=on?'#1a1e3a':'#f4f5ff'};
+  document.querySelectorAll('.cuisineBtn').forEach(b=>b.onclick=()=>{
+    if(cuisines.has(b.dataset.c)){if(cuisines.size>1)cuisines.delete(b.dataset.c)}else cuisines.add(b.dataset.c);
+    document.querySelectorAll('.cuisineBtn').forEach(x=>paint(x,cuisines.has(x.dataset.c)));render()});
+  document.querySelectorAll('.mealBtn2').forEach(b=>b.onclick=()=>{
+    if(b.dataset.m==='all'){meals=new Set(['all'])}
+    else{meals.delete('all');if(meals.has(b.dataset.m)){if(meals.size>1)meals.delete(b.dataset.m)}else meals.add(b.dataset.m)}
+    document.querySelectorAll('.mealBtn2').forEach(x=>paint(x,meals.has(x.dataset.m)));render()});
   ['fHalal','fNoPork','fNoBeef','fVeg','fVegan','fNoSpicy','fTrend'].forEach(id=>$(id).onchange=render);
   const draw=()=>{const list=filtered();if(drawing||!list.length)return;drawing=true;
     $('drawBtn').disabled=true;$('drawAgain').style.display='none';$('drawMeta').textContent='';
@@ -273,7 +275,7 @@ document.addEventListener('click',()=>{$('menu').style.display='none'});
       $('drawDish').textContent=d[0];
       if(++ticks>=total){clearInterval(iv);const win=list[Math.floor(Math.random()*list.length)];
         $('drawDish').textContent='🎉 '+win[0];
-        $('drawMeta').textContent=cuisine+' · '+win[1]+(win[2].includes('t')?' · 网红美食 🔥':'');
+        $('drawMeta').textContent=win[3]+' · '+win[1]+(win[2].includes('t')?' · 网红美食 🔥':'');
         $('drawBtn').disabled=false;$('drawAgain').style.display='';drawing=false;}},85);};
   $('drawBtn').onclick=draw;$('drawAgain').onclick=draw;
   render();
